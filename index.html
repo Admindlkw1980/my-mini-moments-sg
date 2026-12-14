@@ -1,0 +1,3349 @@
+<!doctype html>
+<html lang="en" data-hatch-color-scheme="light" data-hatch-accent="blue" data-start-page="home" data-exported="1"><head><script data-hatch-cvm-opaque-url-compat="" nonce="">(function(){var WINDOW=window;var HREF=WINDOW.location&&WINDOW.location.href;if(typeof HREF!=="string"||HREF.indexOf("blob:null/")!==0)return;var NATIVE_URL=WINDOW.URL;var NATIVE_REFLECT=WINDOW.Reflect;var SYNTHETIC_ORIGIN="https://hatch-cvm.invalid";WINDOW.URL=new Proxy(NATIVE_URL,{construct:function(target,args){if(args.length>1){var base=args[1];var baseValue=typeof base==="string"?base:base&&typeof base.href==="string"?base.href:String(base);if(baseValue.indexOf("null/")===0){var syntheticBase=new NATIVE_URL(SYNTHETIC_ORIGIN+"/"+baseValue.slice(5));var resolved=new NATIVE_URL(args[0],syntheticBase);return {href:"null"+resolved.pathname+resolved.search+resolved.hash};}}return NATIVE_REFLECT.construct(target,args);}});})();</script><script data-hatch-cvm-storage="" nonce="">try{(function(){var APPLY=Reflect.apply;var GET=Reflect.get;var HAS=Object.prototype.hasOwnProperty;var ERROR=window.DOMException;var PROTO=window.Storage?window.Storage.prototype:Object.prototype;var make=function(){var data=new Map();var used=0;var write=function(key,value){key=String(key);value=String(value);var next=used+key.length+value.length-(data.has(key)?key.length+data.get(key).length:0);if(next>5000000)throw new ERROR("The quota has been exceeded.","QuotaExceededError");data.set(key,value);used=next;};var erase=function(key){key=String(key);if(!data.has(key))return;used-=key.length+data.get(key).length;data.delete(key);};var api={getItem:function(key){key=String(key);return data.has(key)?data.get(key):null;},setItem:function(key,value){write(key,value);},removeItem:function(key){erase(key);},clear:function(){data.clear();used=0;},key:function(index){var keys=Array.from(data.keys());index=Number(index);return index>=0&&index<keys.length?keys[index]:null;}};var target=Object.create(PROTO);var member=function(name){return name==="length"||APPLY(HAS,api,[name])||name in target;};return new Proxy(target,{get:function(_,name){if(name==="length")return data.size;if(typeof name==="string"&&APPLY(HAS,api,[name]))return api[name];if(typeof name!=="string"||name in target)return GET(target,name);return data.has(name)?data.get(name):undefined;},set:function(_,name,value){if(typeof name==="string"&&!member(name))write(name,value);return true;},has:function(_,name){return member(name)||(typeof name==="string"&&data.has(name));},deleteProperty:function(_,name){if(typeof name==="string")erase(name);return true;},ownKeys:function(){return Array.from(data.keys());},getOwnPropertyDescriptor:function(_,name){return typeof name==="string"&&data.has(name)?{value:data.get(name),writable:true,enumerable:true,configurable:true}:undefined;}});};var install=function(name){try{void window[name];return;}catch{}var storage=make();Object.defineProperty(window,name,{configurable:true,enumerable:true,get:function(){return storage;}});};install("localStorage");install("sessionStorage");})();}catch{}</script><script data-hatch-cvm-bridge="" nonce="">(function(){var TOKEN="cd9ad0a2-37f0-4e5b-99a3-23886539552c";var PORT=null;var POST=null;var CLOSE=null;var RECEIVERS=new WeakMap();var ADD=window.addEventListener.bind(window);var REMOVE=window.removeEventListener.bind(window);var DISPATCH=window.dispatchEvent.bind(window);var APPLY=Reflect.apply;var WEAK_GET=WeakMap.prototype.get;var WEAK_SET=WeakMap.prototype.set;var STOP=window.Event.prototype.stopImmediatePropagation;var PREVENT=window.Event.prototype.preventDefault;var ASSIGN=Object.assign;var DEFINE=Object.defineProperty;var ERROR=Error;var STRING=String;var MESSAGE_EVENT=window.MessageEvent;var SIGNALS=Object.create(null);var SIGNAL_COUNT=0;var CONSOLE_ROWS=0;var CONSOLE_COUNTS=Object.create(null);var PENDING=[];var DELIVERY_EVENT=null;var DELIVERY_CONSUMED=false;var DELIVERY_FAILED=false;var DELIVERY_ERROR;var receiver=function(listener){var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);if(wrapped)return wrapped;wrapped=function(event){try{if(typeof listener==="function")return APPLY(listener,window,[event]);if(listener&&typeof listener.handleEvent==="function")return listener.handleEvent(event);}catch(listenerError){if(event!==DELIVERY_EVENT)throw listenerError;if(DELIVERY_CONSUMED){DELIVERY_FAILED=true;DELIVERY_ERROR=listenerError;}}};APPLY(WEAK_SET,RECEIVERS,[listener,wrapped]);return wrapped;};window.addEventListener=function(type,listener,options){if(type!=="message"||listener==null)return ADD(type,listener,options);return ADD(type,receiver(listener),options);};window.removeEventListener=function(type,listener,options){if(type!=="message"||listener==null)return REMOVE(type,listener,options);var wrapped=APPLY(WEAK_GET,RECEIVERS,[listener]);return REMOVE(type,wrapped||listener,options);};var reply=function(data){var message=ASSIGN({bridgeToken:TOKEN},data);if(POST!==null){POST(message);return;}if(PENDING.length<14)PENDING.push(message);};var reportSignal=function(signal,resourceKind,consoleErrorKind,consoleErrorCount){var key=signal==="console_error"?signal+":"+consoleErrorKind+":"+consoleErrorCount:signal;if(SIGNAL_COUNT>=12||SIGNALS[key]||(signal==="console_error"&&CONSOLE_ROWS>=8))return;SIGNALS[key]=true;SIGNAL_COUNT+=1;if(signal==="console_error")CONSOLE_ROWS+=1;var message={type:"cvm-bridge:runtime-signal",protocol:1,signal:signal};if(resourceKind)message.resourceKind=resourceKind;if(consoleErrorKind){message.consoleErrorKind=consoleErrorKind;message.consoleErrorCount=consoleErrorCount;}reply(message);};var consoleKind=function(args){if(args.length===0)return "no_arguments";var kind=typeof args[0];if(kind==="string"||kind==="object"||kind==="function")return kind;if(kind==="number"||kind==="boolean"||kind==="bigint"||kind==="symbol"||kind==="undefined")return "primitive";return "other";};var CONSOLE=window.console;var CONSOLE_ERROR=CONSOLE&&CONSOLE.error;if(typeof CONSOLE_ERROR==="function"){try{CONSOLE.error=function(){try{var kind=consoleKind(arguments);var count=(CONSOLE_COUNTS[kind]||0)+1;CONSOLE_COUNTS[kind]=count;if(count===1||count===2||count===4||count===8||count===16||count===32)reportSignal("console_error",null,kind,count);}catch{}return APPLY(CONSOLE_ERROR,CONSOLE,arguments);};}catch{}}var resourceKind=function(target){var tag=target&&target.nodeName;if(tag==="SCRIPT")return "script";if(tag==="LINK")return target.rel&&STRING(target.rel).toLowerCase().split(/\s+/).includes("stylesheet")?"stylesheet":"other";if(tag==="IMG")return "image";if(tag==="AUDIO"||tag==="VIDEO"||tag==="SOURCE"||tag==="TRACK")return "media";if(tag==="IFRAME"||tag==="FRAME")return "frame";return "other";};var reportParsed=function(){reply({type:"cvm-bridge:document-loaded"});};var reportLoaded=function(){reportSignal("document_loaded");};ADD("pagehide",function(){reply({type:"cvm-bridge:document-unloading"});},{capture:true,once:true});ADD("error",function(runtimeErrorEvent){var target=runtimeErrorEvent.target;if(target&&target!==window&&target!==document)reportSignal("resource_load_error",resourceKind(target));else reportSignal("uncaught_exception");},true);ADD("unhandledrejection",function(){reportSignal("unhandled_rejection");});var SHD_POST=(function(){var send=parent.postMessage.bind(parent);return function(m){send(m,"*");};})();var SHD_ROWS=0;var SHD_SEEN=Object.create(null);var SHD_TYPES=["AbortError","AggregateError","DataCloneError","Error","EvalError","HierarchyRequestError","IndexSizeError","InvalidAccessError","InvalidCharacterError","InvalidStateError","NetworkError","NotAllowedError","NotFoundError","NotReadableError","NotSupportedError","QuotaExceededError","RangeError","ReferenceError","SecurityError","SyntaxError","TimeoutError","TypeError","URIError"];var SHD_ERROR=Error;var shdType=function(value){try{var name=value&&typeof value==="object"?value.name:undefined;if(typeof name==="string"&&SHD_TYPES.indexOf(name)!==-1)return name;return value instanceof SHD_ERROR?"CustomError":"NonError";}catch(typeError){return "NonError";}};var shdReport=function(kind,value){var errorType=shdType(value);var key=kind+":"+errorType;if(SHD_ROWS>=20||SHD_SEEN[key])return;SHD_SEEN[key]=true;SHD_ROWS+=1;SHD_POST({type:"hatch:space:html-error",protocol:1,errorCode:"internal_error",errorType:errorType});};ADD("error",function(errorEvent){var target=errorEvent.target;if(target&&target.nodeType===1)return;shdReport("uncaught",errorEvent.error);},true);ADD("unhandledrejection",function(rejectionEvent){shdReport("rejection",rejectionEvent.reason);});ADD("message",function(checkEvent){var data=checkEvent.data;if(checkEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:blank-check"||data.protocol!==1||typeof data.nonce!=="string"||data.nonce.length!==36)return;var blank;try{blank=(() => { const b = document.body; if (!b) return true; if ((b.innerText || '').trim().length > 0) return false; for (const el of b.querySelectorAll('img,svg,canvas,video,iframe,input,button')) { const r = el.getBoundingClientRect(); if (r.width * r.height > 0) return false; } return true; })();}catch(blankError){return;}SHD_POST({type:"hatch:space:blank-result",protocol:1,nonce:data.nonce,blank:blank===true});},true);SHD_POST({type:"hatch:space:document-start",protocol:1});try{(function(ADD){var APPLY=Reflect.apply;var CONSTRUCT=Reflect.construct;var LISTEN=EventTarget.prototype.addEventListener;var ABORT=window.DOMException;var ELEMENT=window.HTMLMediaElement;var MEDIA=ELEMENT&&ELEMENT.prototype;var PLAY=MEDIA&&MEDIA.play;var PAUSE=MEDIA&&MEDIA.pause;var CONTEXT=window.AudioContext||window.webkitAudioContext;var RESUME=CONTEXT&&CONTEXT.prototype.resume;var SUSPEND=CONTEXT&&CONTEXT.prototype.suspend;var HELD=false;var PLAYING=new Set();var CONTEXTS=new Set();var RESTART=new Set();var WAITING=[];var quiet=function(result){if(result&&typeof result.catch==="function")result.catch(function(){});};var wait=function(target,start){return new Promise(function(resolve,reject){WAITING.push({target:target,start:start,resolve:resolve,reject:reject});});};var cancel=function(target){RESTART.delete(target);for(var i=WAITING.length-1;i>=0;i-=1)if(WAITING[i].target===target){var waiting=WAITING.splice(i,1)[0];waiting.reject(new ABORT("The request was interrupted.","AbortError"));}};var pauseMedia=function(media){if(media.paused||media.ended)return;RESTART.add(media);APPLY(PAUSE,media,[]);};var suspendContext=function(context){if(context.state==="closed")return;RESTART.add(context);quiet(APPLY(SUSPEND,context,[]));};if(typeof PLAY==="function"&&typeof PAUSE==="function"){var onStop=function(){if(this.paused||this.ended)PLAYING.delete(this);};var onEmptied=function(){PLAYING.delete(this);RESTART.delete(this);};var watch=function(media){APPLY(LISTEN,media,["play",onPlay]);APPLY(LISTEN,media,["pause",onStop]);APPLY(LISTEN,media,["ended",onStop]);APPLY(LISTEN,media,["emptied",onEmptied]);};var onPlay=function(playEvent){var media=playEvent.target;if(!(media instanceof ELEMENT))return;watch(media);PLAYING.add(media);if(HELD)pauseMedia(media);};ADD("play",onPlay,true);MEDIA.play=function(){var media=this;if(media instanceof ELEMENT){watch(media);if(HELD)return wait(media,function(){return APPLY(PLAY,media,[]);});}return APPLY(PLAY,media,arguments);};MEDIA.pause=function(){cancel(this);return APPLY(PAUSE,this,arguments);};}if(typeof CONTEXT==="function"&&typeof RESUME==="function"&&typeof SUSPEND==="function"){var onState=function(){if(this.state==="closed"){CONTEXTS.delete(this);RESTART.delete(this);}else if(HELD&&this.state==="running")suspendContext(this);};var TRACKED=new Proxy(CONTEXT,{construct:function(target,args,newTarget){var context=CONSTRUCT(target,args,newTarget);CONTEXTS.add(context);APPLY(LISTEN,context,["statechange",onState]);if(HELD)suspendContext(context);return context;}});if(window.AudioContext===CONTEXT)window.AudioContext=TRACKED;if(window.webkitAudioContext===CONTEXT)window.webkitAudioContext=TRACKED;CONTEXT.prototype.resume=function(){var context=this;if(HELD&&CONTEXTS.has(context))return wait(context,function(){return APPLY(RESUME,context,[]);});return APPLY(RESUME,context,arguments);};CONTEXT.prototype.suspend=function(){cancel(this);return APPLY(SUSPEND,this,arguments);};}var hold=function(){if(HELD)return;HELD=true;PLAYING.forEach(function(media){try{pauseMedia(media);}catch{}});PLAYING.clear();CONTEXTS.forEach(function(context){try{if(context.state==="running")suspendContext(context);}catch{}});};var release=function(){if(!HELD)return;HELD=false;var restart=RESTART;RESTART=new Set();var waiting=WAITING;WAITING=[];restart.forEach(function(target){try{if(CONTEXTS.has(target))quiet(APPLY(RESUME,target,[]));else if(target.paused&&!target.ended)quiet(APPLY(PLAY,target,[]));}catch{}});for(var i=0;i<waiting.length;i+=1){var entry=waiting[i];try{entry.resolve(entry.start());}catch(startError){entry.reject(startError);}}};ADD("message",function(audioEvent){var data=audioEvent.data;if(audioEvent.source!==parent||!data||typeof data!=="object"||data.type!=="hatch:space:audio"||data.protocol!==1||typeof data.audible!=="boolean")return;if(data.audible)release();else hold();},true);})(ADD);}catch{}var LOCATION=window.location;var URL_CONSTRUCTOR=window.URL;var GET_ELEMENT_BY_ID=window.Document.prototype.getElementById;var GET_ELEMENTS_BY_TAG_NAME=window.Document.prototype.getElementsByTagName;var scrollToFragment=function(fragment){if(!fragment)return;var decoded=fragment;try{decoded=decodeURIComponent(fragment);}catch{}var target=APPLY(GET_ELEMENT_BY_ID,document,[fragment])||APPLY(GET_ELEMENT_BY_ID,document,[decoded]);if(!target){var anchors=APPLY(GET_ELEMENTS_BY_TAG_NAME,document,["a"]);for(var anchorIndex=0;anchorIndex<anchors.length&&!target;anchorIndex+=1){var anchorName=anchors[anchorIndex].getAttribute("name");if(anchorName===fragment||anchorName===decoded)target=anchors[anchorIndex];}}if(target){if(typeof target.scrollIntoView==="function")target.scrollIntoView();}else if(decoded.toLowerCase()==="top")window.scrollTo(0,0);};var parseUrl=function(value){if(typeof value!=="string")return null;try{return new URL_CONSTRUCTOR(value,document.baseURI);}catch{return null;}};var withoutFragment=function(href){var hashIndex=href.indexOf("#");return hashIndex===-1?href:href.slice(0,hashIndex);};var targetsThisFrame=function(target){if(target===null){var base=document.querySelector("base[target]");target=base?base.getAttribute("target"):"";}target=STRING(target).trim().toLowerCase();return target===""||target==="_self";};var OPEN_SPACE_LINK=(function(){var SCOPE={"sourceSlug":"printstory-sg","sourceOrigin":"https://muse.ai","appOrigin":"https://muse.ai","allowRelative":true};var RESOLVE=function r(e,t){if(0===e.length||e.length>2048||/[\s\\\u0000-\u001f\u007f]/.test(e)||e.startsWith("#"))return null;let r=e;if(/^https?:\/\//i.test(e)){let n=/^[Hh][Tt][Tt][Pp][Ss]:\/\/[^/?#@]+\/s\/([a-z0-9-]{1,200})\/([A-Za-z0-9_-]{43})$/.exec(e);if(null!=n&&null!=n[1]&&null!=n[2])return{kind:"share",shortcode:n[1],shareKey:n[2]};let a=/^(https?:\/\/[^/?#]+)(\/[^#]*)?(#.*)?$/i.exec(e);if(null==a||null==a[1])return null;try{let e=new URL(a[1]);if(""!==e.username||""!==e.password||e.origin!==t.sourceOrigin&&e.origin!==t.appOrigin)return null}catch{return null}r=(a[2]??"/")+(a[3]??"")}else t.allowRelative&&/^\.\.\/[A-Za-z0-9]/.test(e)&&(r=`/spaces/v2/${e.slice(3)}`);let n=/^\/(?:spaces\/v2|space|library\/artifacts)\/([A-Za-z0-9][A-Za-z0-9_-]{0,127})\/?([?#].*)?$/.exec(r);return null==n||null==n[1]||n[1]===t.sourceSlug?null:null!=n[2]?{kind:"unsupported"}:{kind:"space",slug:n[1]}};var POST=parent.postMessage.bind(parent);var PREVENT=Event.prototype.preventDefault;var ADD=window.addEventListener.bind(window);var APPLY=Reflect.apply;var GET=Element.prototype.getAttribute;var HAS=Element.prototype.hasAttribute;var PATH=Event.prototype.composedPath;var MATCHES=Element.prototype.matches;var ROOT_PATH=location.pathname;var URL_CTOR=URL;var CHANNEL=MessageChannel;var PORT_POST=MessagePort.prototype.postMessage;var PORT_CLOSE=MessagePort.prototype.close;var PORT_START=MessagePort.prototype.start;var LISTEN=EventTarget.prototype.addEventListener;var KEY=null;var PORT=null;var close=function(){if(PORT!==null){APPLY(PORT_POST,PORT,[{type:"closed"}]);APPLY(PORT_CLOSE,PORT,[]);PORT=null;}};ADD("pagehide",close,true);if(KEY!==null){var channel=new CHANNEL();PORT=channel.port1;APPLY(LISTEN,PORT,["message",function(event){if(event.data?.type==="finished")close();}]);APPLY(PORT_START,PORT,[]);POST({type:"hatch:space:link-bootstrap",protocol:1,k:KEY},"*",[channel.port2]);var cleanUrl=new URL_CTOR(location.href);cleanUrl.searchParams.delete("__hatch_space_link_key");history.replaceState(history.state,"",cleanUrl.href);}if(!SCOPE.sourceOrigin)SCOPE.sourceOrigin=location.origin;ADD("message",function(event){if(!event.isTrusted||event.source!==parent)return;var data=event.data;if(!data||data.protocol!==1)return;if(KEY!==null&&data.type==="hatch:space:link-host-ready"){SCOPE.appOrigin=event.origin;return;}if(data.type!=="hatch:space:confirm-open"||PORT===null||data.id!==KEY||event.origin!==SCOPE.appOrigin||typeof data.challenge!=="string"||data.challenge.length!==36)return;APPLY(PORT_POST,PORT,[{type:"confirmed",challenge:data.challenge}]);});return function(event){if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!navigator.userActivation?.isActive)return false;var path=APPLY(PATH,event,[]);var link=null;for(var i=0;i<path.length;i+=1){var node=path[i];if(!(node instanceof Element))continue;if(APPLY(MATCHES,node,['[inert],[disabled],[aria-disabled="true"]']))return false;if(link===null&&APPLY(MATCHES,node,["a,area"]))link=node;}if(link===null||APPLY(HAS,link,["download"]))return false;var target=APPLY(GET,link,["target"]);if(target===null){var base=document.querySelector("base[target]");target=base?APPLY(GET,base,["target"]):"";}if(!["","_self","_top","_parent","_blank"].includes((target||"").toLowerCase()))return false;var href=APPLY(GET,link,["href"])??APPLY(GET,link,["xlink:href"]);var relative=SCOPE.allowRelative&&location.pathname===ROOT_PATH;var hrefBase=document.querySelector("base[href]");if(hrefBase){try{var baseUrl=new URL_CTOR(APPLY(GET,hrefBase,["href"]),location.href);relative=relative&&!baseUrl.search&&!baseUrl.hash&&((baseUrl.origin===SCOPE.sourceOrigin&&baseUrl.pathname===ROOT_PATH)||(baseUrl.origin===SCOPE.appOrigin&&baseUrl.pathname==="/spaces/v2/"+SCOPE.sourceSlug+"/"));}catch{relative=false;}}if(typeof href!=="string")return false;var destination=RESOLVE(href,{...SCOPE,allowRelative:relative});if(destination===null||(destination.kind==="share"&&(KEY!==null||(target||"").toLowerCase()==="_blank")))return false;APPLY(PREVENT,event,[]);POST({type:"hatch:space:open",protocol:1,href:href},"*");return true;};})();var guardClick=function(clickEvent){if(OPEN_SPACE_LINK(clickEvent))return;if(clickEvent.defaultPrevented||clickEvent.button!==0||clickEvent.metaKey||clickEvent.ctrlKey||clickEvent.shiftKey||clickEvent.altKey)return;var path=clickEvent.composedPath();var link=null;for(var pathIndex=0;pathIndex<path.length&&link===null;pathIndex+=1){var node=path[pathIndex];if(node&&typeof node.matches==="function"&&node.matches("a,area"))link=node;}if(link===null||!(link.hasAttribute("href")||link.hasAttribute("xlink:href"))||link.hasAttribute("download")||!targetsThisFrame(link.getAttribute("target")))return;var href=link.href;if(typeof href!=="string")href=href&&href.baseVal;var destination=parseUrl(href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,clickEvent,[]);if(destination!==null&&destination.href.indexOf("#")!==-1&&withoutFragment(destination.href)===withoutFragment(LOCATION.href))scrollToFragment(destination.hash.slice(1));};ADD("click",function(event){if(!event.isTrusted)guardClick(event);});(function(){var ADD=EventTarget.prototype.addEventListener;var REMOVE=EventTarget.prototype.removeEventListener;var APPLY=Reflect.apply;var PATH=Event.prototype.composedPath;var STOPPED=Object.getOwnPropertyDescriptor(Event.prototype,"cancelBubble").get;var PENDING=null;var TARGETS=[];var clear=function(){PENDING=null;var targets=TARGETS;TARGETS=[];for(var i=0;i<targets.length;i+=1)APPLY(REMOVE,targets[i],["click",finish]);};var finish=function(event){if(event!==PENDING)return;if(this!==window&&!APPLY(STOPPED,event,[]))return;clear();guardClick(event);};APPLY(ADD,window,["pagehide",clear,true]);APPLY(ADD,window,["click",function(event){if(!event.isTrusted)return;clear();var path=APPLY(PATH,event,[]);PENDING=event;TARGETS=path;try{for(var i=0;i<path.length;i+=1)APPLY(ADD,path[i],["click",finish]);}catch(error){clear();throw error;}},true]);})();ADD("submit",function(submitEvent){var form=submitEvent.target;var submitter=submitEvent.submitter;if(submitEvent.defaultPrevented||!form||form.nodeName!=="FORM")return;var formValue=function(submitterName,formName){return submitter&&submitter.hasAttribute(submitterName)?submitter.getAttribute(submitterName):form.getAttribute(formName);};if(STRING(formValue("formmethod","method")||"").trim().toLowerCase()==="dialog"||!targetsThisFrame(formValue("formtarget","target")))return;var destination=parseUrl(formValue("formaction","action")||LOCATION.href);if(destination!==null&&destination.protocol==="javascript:")return;APPLY(PREVENT,submitEvent,[]);});var WAIT_HOSTS={"ajax.googleapis.com":"google_libraries","cdn.jsdelivr.net":"jsdelivr","cdn.tailwindcss.com":"tailwind","cdnjs.cloudflare.com":"cdnjs","code.jquery.com":"jquery","esm.sh":"esm_sh","fastly.jsdelivr.net":"jsdelivr","fonts.googleapis.com":"google_fonts","fonts.gstatic.com":"google_fonts","kit.fontawesome.com":"fontawesome","unpkg.com":"unpkg","use.fontawesome.com":"fontawesome"};var HAS_OWN=Object.prototype.hasOwnProperty;var WAITING=[];var WAIT_STATE="";var WAIT_REPORTS=0;var MUTATION_OBSERVER=window.MutationObserver;var waitHost=function(element){var url=parseUrl(element.getAttribute("src")||element.getAttribute("href"));return url!==null&&APPLY(HAS_OWN,WAIT_HOSTS,[url.hostname])?WAIT_HOSTS[url.hostname]:"other";};var blocksParse=function(node){if(!node||node.nodeType!==1)return false;if(node.nodeName==="SCRIPT"){var scriptType=STRING(node.type).trim().toLowerCase();return node.hasAttribute("src")&&!node.async&&!node.defer&&(scriptType===""||scriptType.indexOf("javascript")!==-1||scriptType.indexOf("ecmascript")!==-1);}var rel=STRING(node.rel).toLowerCase().split(/\s+/);return node.nodeName==="LINK"&&node.hasAttribute("href")&&rel.includes("stylesheet")&&!rel.includes("alternate");};var postWaiting=function(){if(POST===null||WAIT_REPORTS>=64)return;WAIT_REPORTS+=1;POST({type:"cvm-bridge:document-waiting",bridgeToken:TOKEN,waiting:WAIT_STATE});};var reportWaiting=function(){var waiting=null;for(var waitIndex=0;waitIndex<WAITING.length&&waiting===null;waitIndex+=1)if(WAITING[waitIndex].nodeName==="SCRIPT")waiting=WAITING[waitIndex];if(waiting===null&&WAITING.length>0)waiting=WAITING[0];var state=waiting===null?"none":(waiting.nodeName==="SCRIPT"?"script":"stylesheet")+":"+waitHost(waiting);if(state===WAIT_STATE)return;WAIT_STATE=state;postWaiting();};var settleWaiting=function(settleEvent){var settled=WAITING.indexOf(settleEvent.target);if(settled===-1)return;WAITING.splice(settled,1);reportWaiting();};var DOCUMENT_ADD=document.addEventListener.bind(document);DOCUMENT_ADD("load",settleWaiting,true);DOCUMENT_ADD("error",settleWaiting,true);if(typeof MUTATION_OBSERVER==="function"){var WAIT_OBSERVER=new MUTATION_OBSERVER(function(records){if(document.readyState!=="loading")return;for(var recordIndex=0;recordIndex<records.length;recordIndex+=1){var added=records[recordIndex].addedNodes;for(var addedIndex=0;addedIndex<added.length;addedIndex+=1)if(blocksParse(added[addedIndex]))WAITING.push(added[addedIndex]);}reportWaiting();});WAIT_OBSERVER.observe(document,{childList:true,subtree:true});ADD("DOMContentLoaded",function(){WAIT_OBSERVER.disconnect();WAITING.length=0;reportWaiting();},{once:true});}ADD("message",function(messageEvent){var data=messageEvent.data;if(messageEvent.source!==parent||!data||typeof data!=="object"||data.bridgeToken!==TOKEN)return;if(data.type==="cvm-inner:install-bridge"&&PORT===null){APPLY(STOP,messageEvent,[]);var bridgePort=messageEvent.ports&&messageEvent.ports[0];if(!bridgePort)return;PORT=bridgePort;POST=PORT.postMessage.bind(PORT);CLOSE=PORT.close;for(var pendingIndex=0;pendingIndex<PENDING.length;pendingIndex+=1)POST(PENDING[pendingIndex]);PENDING.length=0;if(WAIT_STATE!=="")postWaiting();PORT.onmessage=function(portEvent){var portData=portEvent.data;if(!portData||typeof portData!=="object"||portData.bridgeToken!==TOKEN)return;if(portData.type!=="cvm-bridge:init-port"||typeof portData.id!=="string")return;var tunnel=portEvent.ports&&portEvent.ports[0];if(!tunnel){reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:"Missing tunnel port"});return;}var consumed=false;var receiverEvent=new MESSAGE_EVENT("message",{data:{type:"bundle:init-port"},source:null});DEFINE(receiverEvent,"ports",{get:function(){consumed=true;DELIVERY_CONSUMED=true;APPLY(STOP,receiverEvent,[]);return [tunnel];}});try{DELIVERY_EVENT=receiverEvent;DELIVERY_CONSUMED=false;DELIVERY_FAILED=false;DELIVERY_ERROR=undefined;DISPATCH(receiverEvent);DELIVERY_EVENT=null;if(DELIVERY_FAILED)throw DELIVERY_ERROR;if(!consumed)throw new ERROR("Missing bundle tunnel receiver");reply({type:"cvm-bridge:tunnel-ready",id:portData.id});}catch(err){DELIVERY_EVENT=null;try{APPLY(CLOSE,tunnel,[]);}catch{}var errorMessage;try{errorMessage=err&&typeof err==="object"&&typeof err.message==="string"?err.message:STRING(err);}catch{errorMessage="Bundle tunnel receiver failed";}reply({type:"cvm-bridge:tunnel-failed",id:portData.id,message:errorMessage});}};PORT.start();if(document.readyState==="loading")ADD("DOMContentLoaded",reportParsed,{once:true});else reportParsed();if(document.readyState==="complete")reportLoaded();else ADD("load",reportLoaded,{once:true});return;}if(data.type!=="cvm-bridge:confirm-document"||PORT===null||typeof data.id!=="string")return;reply({type:"cvm-bridge:document-confirmed",id:data.id});});ADD("error",function(errorEvent){if(DELIVERY_EVENT===null||!DELIVERY_CONSUMED)return;DELIVERY_FAILED=true;DELIVERY_ERROR=errorEvent.error||new ERROR(errorEvent.message||"Bundle tunnel receiver failed");APPLY(PREVENT,errorEvent,[]);},{capture:true});parent.postMessage({type:"cvm-inner:document-ready",bridgeToken:TOKEN},"*");})();</script><style>html img,html video,html canvas{height:revert-layer}@layer base{:where(button,[role=button],[role=tab],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],a[href],summary,select,input:is([type=checkbox],[type=radio],[type=file],[type=range],[type=color],[type=submit],[type=button],[type=reset])){cursor:pointer}:where(:disabled,[aria-disabled=true]){cursor:not-allowed}@media (hover:hover){:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))}}:where(button,[role=button],[role=tab],[role=menuitem],[role=option]):where(:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(color-mix(in srgb,currentColor 16%,transparent),color-mix(in srgb,currentColor 16%,transparent))}:where(:focus-visible){outline:2px solid var(--space-accent,var(--accent,Highlight));outline-offset:2px}:where(body){overflow-wrap:break-word}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>My Mini Moment — Not a statue. A smile, made mini.</title>
+<meta name="description" content="My Mini Moment — not a statue, a smile made mini. Our story, products and how it works: upload a photo (minimum 1600 × 900px) or drawing, choose your product, contact and delivery details, checklist &amp; T&amp;C, then submit. Preview in 1 working day, ready in 3–5 working days. Mini Figure from $39.90, Photo Magnet from $24.90, Keychain $19.90, Drawing to 3D from $29.90.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4;--card:#ffffff;--soft:#f1ebe2;--peach:#d8c3ab;--line:#e3dacd;
+  --terra:#b0552f;--terra-d:#8f3f1f;--ink:#211a15;--muted:#6f6257;--green:#4c6b4a;
+  --btn:#1c1713;--btn-ink:#faf6ef;--shadow:none;--r:6px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#171310;--card:#201a16;--soft:#2a221c;--peach:#7a5c42;--line:#3a3028;
+  --terra:#d98a5f;--terra-d:#eda67c;--ink:#f3eadf;--muted:#c2b2a2;--green:#9cc493;
+  --btn:#f3eadf;--btn-ink:#1c1713}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3,.brand{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05;margin:0;font-weight:600;letter-spacing:.01em}
+img{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+@media(max-width:640px){.wrap{padding:0 20px}}
+section{padding:72px 0 8px;scroll-margin-top:84px}
+@media(max-width:640px){section{padding:64px 0 4px}}
+.label{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin:0 0 14px}
+h2{font-size:clamp(36px,4.6vw,54px)}
+.sub{color:var(--muted);font-weight:500;margin:14px 0 44px;max-width:560px;font-size:16.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);
+  padding:15px 34px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;min-height:52px;
+  transition:background .2s,color .2s}
+.btn:hover{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--btn);color:var(--btn-ink)}
+.btn.small{padding:11px 24px;min-height:44px;font-size:12px}
+.note{font-size:13.5px;font-weight:500;color:var(--muted)}
+.hint{color:var(--terra-d);font-weight:700;font-size:14px;min-height:20px;margin:8px 0 0}
+[hidden]{display:none!important}
+
+/* header — quiet, editorial */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:36px;min-height:76px}
+.brand{font-size:27px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--terra);font-style:italic}
+.navlinks{display:flex;gap:30px;margin-left:auto}
+.navlinks a{text-decoration:none;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+@media(max-width:860px){.nav{flex-wrap:wrap;gap:6px 20px;padding-top:12px;padding-bottom:12px}.navlinks{order:3;width:100%;margin-left:0;gap:10px;flex-wrap:wrap;justify-content:space-between}.navlinks a{padding:6px 0;font-size:11px;letter-spacing:.1em}.nav .btn{margin-left:auto}}
+@media(max-width:460px){.brand{font-size:20px}.nav{gap:12px}.nav .btn{padding:10px 16px;font-size:10.5px;min-height:42px;white-space:nowrap;letter-spacing:.1em}}
+
+/* hero — large imagery, white space */
+.hero{max-width:1240px;margin:0 auto;padding:56px 32px 0}
+.hero-in{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding:24px 0}
+.hero-copy .brandline{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:11.5px;color:var(--terra);margin:0}
+.hero-copy h1{font-size:clamp(52px,6.2vw,84px)}
+.hero-copy h1 em{font-style:italic;color:var(--terra)}
+.hero-copy p{margin:0;font-size:17.5px;font-weight:500;color:var(--muted);max-width:440px}
+.facts{display:flex;flex-wrap:wrap;gap:0;margin:6px 0 4px;padding:18px 0 0;list-style:none;border-top:1px solid var(--line);width:100%}
+.facts li{font-size:13px;font-weight:600;color:var(--muted);padding-right:22px;margin-right:22px;border-right:1px solid var(--line)}
+.facts li:last-child{border-right:0;margin-right:0;padding-right:0}
+.facts b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--ink);line-height:1.1}
+.hero-in>img{width:100%;height:min(640px,78svh);object-fit:cover;object-position:68% 50%}
+@media(max-width:860px){
+  .hero{padding:28px 20px 0}
+  .hero-in{grid-template-columns:1fr;gap:28px}
+  .hero-in>img{order:-1;height:42svh;min-height:280px}
+  .hero-copy{padding:0;gap:16px}
+  .hero-copy h1{font-size:48px}
+  .hero-copy .btn{width:100%}
+  .facts li{padding-right:14px;margin-right:14px}
+}
+
+/* shop */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}
+.prod{background:transparent;border:0;text-align:left;padding:0;display:flex;flex-direction:column}
+.prod img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:50% 32%;background:var(--soft)}
+.prod .body{padding:20px 2px 0;display:flex;flex-direction:column;gap:5px;flex:1;width:100%}
+.prod h3{font-size:29px}
+.prod p{margin:0;font-size:14.5px;font-weight:500;color:var(--muted);flex:1}
+.price{font-size:15px;font-weight:800;letter-spacing:.04em;margin-top:8px}
+.price small{font-size:13px;color:var(--muted);font-weight:600}
+.prod .go{margin-top:10px;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra-d);
+  text-decoration:underline;text-underline-offset:5px}
+.prod:hover .go{color:var(--ink)}
+@media(max-width:1020px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.products{grid-template-columns:1fr;gap:44px}.prod img{aspect-ratio:4/3}}
+
+/* occasions */
+.occasions{display:flex;flex-wrap:wrap;gap:10px}
+.occ{display:inline-flex;align-items:center;gap:11px;background:transparent;border:1px solid var(--line);
+  border-radius:999px;padding:5px 20px 5px 5px;font-weight:700;font-size:14px;min-height:50px;transition:border-color .15s}
+.occ:hover{border-color:var(--ink)}
+.occ img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 28%}
+/* extras */
+.extras{margin-top:72px}
+.extras h3{font-size:32px;margin-bottom:8px}
+.extras ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.extras li{border-top:1px solid var(--line);padding:18px 0;font-size:15px;font-weight:500;color:var(--muted)}
+.extras li b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;color:var(--ink)}
+.extras li .pp{color:var(--terra-d);font-weight:800}
+@media(max-width:700px){.extras ul{grid-template-columns:1fr}}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.how>div{border-top:1px solid var(--ink);padding-top:22px;position:relative}
+.how .ic{display:none}
+.how .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--terra);display:block;margin-bottom:10px}
+.how h3{font-size:27px;margin-bottom:6px}
+.how p{margin:0;font-size:15px;font-weight:500;color:var(--muted)}
+.how .arr{display:none}
+@media(max-width:640px){.how{grid-template-columns:1fr;gap:28px}}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr .92fr;gap:80px;align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.about p.body{color:var(--muted);font-size:16.5px;font-weight:500;margin:18px 0 0;max-width:480px}
+.about .sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;margin-top:26px;color:var(--ink)}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:30px}}
+
+/* create flow */
+.create-box{background:var(--card);border:1px solid var(--line)}
+.flowbar{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line)}
+.flowbar div{padding:16px 6px;text-align:center;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.45}
+.flowbar div.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--terra)}
+.flowbar div.done{color:var(--green)}
+.pane{padding:44px;display:none}
+.pane.on{display:block}
+@media(max-width:900px){.flowbar{grid-template-columns:repeat(3,1fr)}.flowbar div{padding:12px 6px}}
+@media(max-width:520px){.flowbar{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.pane{padding:28px 20px}.flowbar div{font-size:10.5px}}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:8px}}
+label.f{display:block;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:26px 0 10px}
+label.f:first-child{margin-top:0}
+label.f .note{text-transform:none;letter-spacing:0;font-weight:500}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;font:inherit;font-weight:500;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:13px 15px;min-height:52px}
+textarea{min-height:70px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--peach);border-color:var(--terra)}
+.drop{border:1px dashed var(--peach);background:var(--bg);padding:20px;text-align:center}
+.drop img{width:auto;max-width:100%;height:auto;max-height:min(560px,72svh);
+  object-fit:contain;object-position:center;margin:0 auto 16px}
+.drop img.magnet-user{border:11px solid #fff8ee;border-radius:40px 84px 44px 78px/78px 44px 84px 40px;
+  box-shadow:0 12px 22px rgba(122,66,32,.28)}
+.drop img.framed{padding:10px;background:#fff6ea;border:16px solid #fff8ee;border-radius:4px;
+  box-shadow:0 10px 24px rgba(122,66,32,.28)}
+.drop img.framed.wood{border-color:#a9743f}
+.drop img.framed.terracotta{border-color:#c65d3b}
+.drop p{margin:0 0 12px;font-weight:500;color:var(--muted);font-size:14px}
+.pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick{border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:15px 16px;text-align:left;min-height:62px}
+.pick b{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;display:block;line-height:1.15}
+.pick span{font-size:13px;font-weight:500;color:var(--muted)}
+.pick .pp{color:var(--terra-d);font-weight:800}
+.pick.sel{border-color:var(--ink);background:var(--soft);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick.wide{grid-column:1/-1}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+.swatch{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:8px 16px 8px 9px;font-weight:700;font-size:14px;min-height:44px}
+.swatch i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(122,66,32,.35);flex:none}
+.swatch[data-frame-colour="Warm white"] i{background:#fff8ee}
+.swatch[data-frame-colour="Wood"] i{background:linear-gradient(135deg,#c98d54,#9a6535)}
+.swatch[data-frame-colour="Terracotta"] i{background:#c65d3b}
+.swatch.sel{border-color:var(--ink);background:var(--soft)}
+.qtyrow{display:flex;align-items:center;gap:16px}
+.qtyrow button{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:transparent;
+  font-size:20px;font-weight:600}
+.qtyrow b{font-family:"Cormorant Garamond",serif;font-size:26px;min-width:28px;text-align:center}
+.checks{margin-top:36px;background:var(--soft);border:1px solid var(--line);padding:24px}
+.checks legend{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;padding:0 8px}
+fieldset.checks{min-width:0}
+.checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:500;font-size:14.5px;
+  background:var(--card);border:1px solid var(--line);padding:14px 16px;margin-top:8px;min-height:48px}
+.checks label:has(input:checked){border-color:var(--green)}
+.checks input{width:20px;height:20px;accent-color:var(--terra);flex:none;margin-top:2px}
+.checklist{margin:8px 0 2px;padding-left:18px;display:grid;gap:5px;color:var(--muted)}
+.checklist li::marker{color:var(--terra)}
+.totalbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.totalbar .t{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600}
+.totalbar .t small{display:block;font-family:"Manrope";font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.summary{background:var(--bg);border:1px solid var(--line);padding:18px 20px;margin:14px 0}
+.summary div{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-weight:600;font-size:15px}
+.summary div span:first-child{color:var(--muted);font-weight:500}
+.summary div span:first-child{flex:none}
+.summary div span:last-child{text-align:right;overflow-wrap:anywhere}
+@media(max-width:640px){.totalbar .btnrow{width:100%}.totalbar .btnrow .btn{flex:1;padding-left:14px;padding-right:14px}}
+.summary .grand{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-family:"Cormorant Garamond",serif;font-size:24px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.success{text-align:center;max-width:560px;margin:0 auto;padding:16px 0}
+.success .big{display:none}
+.success h3{font-size:42px;margin:10px 0 8px}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:32px 0;text-align:center}
+.track div{font-size:13px;font-weight:700;color:var(--muted)}
+.track i{display:block;width:11px;height:11px;border-radius:50%;background:var(--terra);margin:0 auto 10px}
+.track div:last-child i{background:var(--line)}
+/* faq + contact + footer */
+.faq{max-width:820px;display:grid}
+details{border-top:1px solid var(--line);padding:2px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:24px;padding:18px 0;cursor:pointer;min-height:52px}
+details p{margin:0 0 20px;font-weight:500;color:var(--muted);font-size:15.5px;max-width:680px}
+.contact{padding:72px 0 8px}
+.contact .row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.contact a.mail{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.4vw,38px);text-decoration:underline;text-underline-offset:6px}
+footer{margin-top:72px;background:#1c1713;color:#e9ded0;padding:64px 0 40px}
+footer .brand{color:#faf6ef}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer p{margin:14px 0 0;font-weight:500;opacity:.85;max-width:460px;font-size:15px}
+footer h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;margin:6px 0 14px;color:#c9a582}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+footer ul a{text-decoration:none;opacity:.88}
+footer ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+footer .fine{margin-top:48px;padding-top:20px;border-top:1px solid rgba(233,222,208,.22);font-size:12.5px;opacity:.7;max-width:none}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr;gap:32px}}
+.sticky-create{position:fixed;right:24px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:60;transition:opacity .2s,transform .2s}
+.sticky-create.hide{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media(max-width:640px){.sticky-create{left:16px;right:16px}.sticky-create .btn{width:100%}}
+
+/* story, beliefs, resolution */
+.story{display:grid;grid-template-columns:1.08fr 1fr;gap:72px;align-items:center}
+.story img{width:100%;aspect-ratio:4/3.1;object-fit:cover}
+.story .motto{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.2vw,38px);line-height:1.2;margin:22px 0 0;color:var(--terra-d)}
+.beliefs{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
+.beliefs>div{border-top:1px solid var(--ink);padding-top:20px}
+.beliefs .num{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--terra);display:block;margin-bottom:8px}
+.beliefs h3{font-size:26px;margin-bottom:6px}
+.beliefs p{margin:0;font-size:15px;font-weight:500;color:var(--muted)}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:30px}.beliefs{grid-template-columns:1fr;gap:26px;margin-top:44px}}
+.resbox{background:var(--soft);border:1px solid var(--line);padding:22px 24px}
+.resbox h3{font-size:26px;margin-bottom:8px}
+.resbox p{margin:0 0 10px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.resbox p:last-child{margin-bottom:0}
+.resbox b{color:var(--ink)}
+.resstatus{font-weight:800;font-size:14px;min-height:20px;margin:0 0 12px!important}
+.resstatus.ok{color:var(--green)}
+.resstatus.bad{color:var(--terra-d)}
+.drop.drag{border-color:var(--terra);background:var(--soft)}
+.tips{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0}
+.tips li{border-top:1px solid var(--line);padding:12px 0;font-size:14.5px;font-weight:500;color:var(--muted)}
+.tips li:last-child{border-bottom:1px solid var(--line)}
+
+/* individual pages: one process per page */
+.page{display:none}
+.page.on{display:block}
+.navlinks a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--terra)}
+.sitepages{margin-top:48px;padding-top:28px;border-top:1px solid rgba(233,222,208,.22)}
+.sitepages .toggle{background:transparent;color:#e9ded0;border:1px solid rgba(233,222,208,.45);
+  border-radius:999px;padding:11px 24px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:44px}
+.sitepages .toggle:hover{border-color:#e9ded0}
+.sitepages .panel{margin-top:22px}
+.sitepages .panel p{max-width:720px}
+.sitepages .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:20px 0}
+.sitepages .file{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid rgba(233,222,208,.25);padding:12px 14px}
+.sitepages .file b{font-size:14.5px;display:block}
+.sitepages .file span{font-size:12.5px;opacity:.75;display:block}
+.sitepages .file button,.sitepages .zip{background:#e9ded0;color:#1c1713;border:0;border-radius:999px;
+  padding:9px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;min-height:40px;flex:none}
+.sitepages .zip{padding:13px 28px;min-height:48px}
+</style>
+  <style data-hatch-cvm-bundle="" nonce=""></style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">My <span>Mini</span> Moment</a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="shop.html">Shop</a><a href="about.html">Our story</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn small" href="create.html">Create my moment</a>
+  </div>
+</header>
+
+<main>
+<div class="page on" data-page="home" id="home">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="brandline">My Mini Moment · Singapore</p>
+        <h1>Not a statue.<br><em>A smile, made mini.</em></h1>
+        <p>Send us a photograph you love — or a drawing from the fridge door. We design it as a small, joyful keepsake, capturing the feeling, not just the face.</p>
+        <ul class="facts">
+          <li><b>$39.90</b>Figures from</li>
+          <li><b>1 day</b>Preview in</li>
+          <li><b>3–5 days</b>Ready in</li>
+        </ul>
+        <a class="btn" href="create.html">Create my moment</a>
+        <span class="note">No payment here — submit, and we email your preview first.</span>
+      </div>
+      <img data-hatch-src="assets/hero.webp" alt="Miniature figures of grandparents, parents, two boys and their dog on a sunlit shelf beside framed family photos" src="blob:null/915231d3-9e4b-492e-8081-7af2a4b00c54">
+    </div>
+  </div>
+
+  <!-- OCCASIONS -->
+  <section id="occasions"><div class="wrap">
+    <p class="label">Occasions</p><h2>For every moment</h2>
+    <p class="sub">Weddings, first babies, graduations, old photographs, a child’s drawing — select yours, then add your photo or drawing.</p>
+    <div class="occasions" id="occasionsRow"><button type="button" class="occ" data-occ="0" aria-label="Create my moment: My Family"><img alt="" loading="lazy" src="blob:null/6d5ed19a-e8df-40ab-80ec-29ec83ded42e">Family</button><button type="button" class="occ" data-occ="1" aria-label="Create my moment: My Marriage"><img alt="" loading="lazy" src="blob:null/eedae3ac-038e-4c9f-b41e-461a56bab47d">Marriage</button><button type="button" class="occ" data-occ="2" aria-label="Create my moment: My First Born"><img alt="" loading="lazy" src="blob:null/c4bc6ad9-e274-4a92-8f8b-c9061e066431">First Born</button><button type="button" class="occ" data-occ="3" aria-label="Create my moment: My Graduation"><img alt="" loading="lazy" src="blob:null/4440fcc9-356e-43ae-a82b-e76c7ab6c04c">Graduation</button><button type="button" class="occ" data-occ="4" aria-label="Create my moment: My Anniversary"><img alt="" loading="lazy" src="blob:null/934b7ae0-dd9c-4e2e-84b6-59e4a25b70ce">Anniversary</button><button type="button" class="occ" data-occ="5" aria-label="Create my moment: My Pet"><img alt="" loading="lazy" src="blob:null/8714b73b-701b-4154-982e-6600f9258c6e">Pet</button><button type="button" class="occ" data-occ="6" aria-label="Create my moment: My Holiday"><img alt="" loading="lazy" src="blob:null/f5ca453e-84cb-4334-8d4c-e3f2b41f637e">Holiday</button><button type="button" class="occ" data-occ="7" aria-label="Create my moment: My Old Photos"><img alt="" loading="lazy" src="blob:null/c1571c6d-d46d-4e17-a0cc-10c4fb55c832">Old Photos</button><button type="button" class="occ" data-occ="8" aria-label="Create my moment: My Best Friends"><img alt="" loading="lazy" src="blob:null/f14a4c4e-27f3-47c9-8079-7991865c7917">Friends</button><button type="button" class="occ" data-occ="9" aria-label="Create my moment: My Timeline"><img alt="" loading="lazy" src="blob:null/77f88d63-4fa8-4a61-93da-ca9625374a19">Timeline</button><button type="button" class="occ" data-occ="10" aria-label="Create my moment: My Child's Drawing"><img alt="" loading="lazy" src="blob:null/e3076080-f936-4055-8259-28723e5520b3">Child's Drawing</button></div>
+  </div></section>
+
+  <!-- OUR STORY -->
+  <section id="story"><div class="wrap">
+    <div class="story">
+      <img data-hatch-src="assets/oldphoto.webp" alt="An old sepia photograph of grandparents beside the smiling mini figures made from it" src="blob:null/90332a47-1fa1-4548-8173-70a60873b503">
+      <div>
+        <p class="label">Our story</p>
+        <h2>Every photo holds a moment worth keeping.</h2>
+        <p class="sub" style="margin-bottom:0">My Mini Moment began at home in Singapore, with family photographs we never wanted to lose — grandparents laughing, a first baby, two boys growing up too fast. We make those moments small enough to hold, gift and keep close, every day.</p>
+        <p class="motto">“Not a statue. A smile, made mini. We capture the feeling, not just the face.”</p>
+        <div class="btnrow"><a class="btn ghost" href="about.html">Read our story</a></div>
+      </div>
+    </div>
+    <div class="beliefs">
+      <div><span class="num">We believe</span><h3>Memories belong in daily life</h3><p>Not locked in a phone. On the fridge, the desk, the school bag — where they make you smile in passing.</p></div>
+      <div><span class="num">We believe</span><h3>Customise is the craft</h3><p>Your photo, your names, your colours, your caption. No two moments are alike, so no two minis are either.</p></div>
+      <div><span class="num">We believe</span><h3>Fun beats formal</h3><p>A cartoon smile, a child’s wobbly line, an old photo brought back in colour — joy first, likeness second.</p></div>
+    </div>
+  </div></section>
+
+</div>
+<div class="page" data-page="shop" id="products">
+  <!-- 4 PRODUCTS -->
+  <section><div class="wrap">
+    <p class="label">Shop</p><h2>The collection</h2>
+    <p class="sub">Four keepsakes — three designed from your photograph, one from your drawing — in our signature cartoon style. Select one to begin.</p>
+    <div class="products">
+      <button type="button" class="prod" data-product="figure-single" aria-label="Start with My Mini Figure, from $39.90">
+        <img data-hatch-src="assets/prod-figure.jpg" alt="My Mini Figure of a boy holding an ice cream, standing on a round base" src="blob:null/ebf63eae-db90-4b28-9cbd-1f1b15533d18">
+        <span class="body">
+          <h3>My Mini Figure</h3>
+          <p>A painted cartoon standee on a round base — 60mm single, 80mm for couples and groups.</p>
+          <span class="price">$39.90 <small>single · $49.90 group</small></span>
+          <span class="go">Create my figure →</span>
+        </span>
+      </button>
+      <button type="button" class="prod" data-product="magnet-noframe" aria-label="Start with My Photo Magnet, from $24.90">
+        <img data-hatch-src="assets/prod-magnet-diecut.webp" alt="My Photo Magnet as a die-cut raised relief: two happy boys in front of white Christmas trees, cream border following their shape" style="object-position:50% 42%" src="blob:null/6c861617-c93c-465c-8cf0-b1b645676fc2">
+        <span class="body">
+          <h3>My Photo Magnet</h3>
+          <p>Die-cut raised relief with a cream border, with frame or without.</p>
+          <span class="price">$24.90 <small>without · $29.90 with frame</small></span>
+          <span class="go">Make my magnet →</span>
+        </span>
+      </button>
+      <button type="button" class="prod" data-product="keychain" aria-label="Start with My Mini Keychain, $19.90">
+        <img data-hatch-src="assets/prod-keychain.jpg" alt="My Mini Keychain of a girl with a bunny, hanging from a school bag" src="blob:null/0a7aae23-c3cb-47e8-a09f-182f6e1f7c4a">
+        <span class="body">
+          <h3>My Mini Keychain</h3>
+          <p>A 40mm cartoon mini on a ring, made for your bag or keys.</p>
+          <span class="price">$19.90 <small>each</small></span>
+          <span class="go">Make my keychain →</span>
+        </span>
+      </button>
+      <button type="button" class="prod" data-product="drawing-60" aria-label="Start with My Drawing to 3D, from $29.90">
+        <img data-hatch-src="assets/prod-drawing.webp" alt="My Drawing to 3D: a child’s crayon rocket drawing beside the same rocket as a 3D-printed raised-relief standee" style="object-position:50% 58%" src="blob:null/e3076080-f936-4055-8259-28723e5520b3">
+        <span class="body">
+          <h3>My Drawing to 3D</h3>
+          <p>New — a child’s drawing or your own sketch, printed as a raised-relief standee, wobbly lines and all. 60mm or 80mm.</p>
+          <span class="price">$29.90 <small>60mm · $39.90 80mm</small></span>
+          <span class="go">Make my drawing →</span>
+        </span>
+      </button>
+    </div>
+    <div class="extras">
+      <h3>Make it extra special</h3>
+      <p class="note">Just say so in your brief when you create your moment.</p>
+      <ul>
+        <li><b>Gift box + card</b>Ready to give, with your message handwritten. <span class="pp">$4.90</span></li>
+        <li><b>Rush making</b>Need it sooner than 3–5 working days? Ask us first. <span class="pp">+$8</span></li>
+        <li><b>Extra copies</b>One for you, one for Ah Ma and Ah Gong — add copies when you order.</li>
+        <li><b>Old photo, brought back</b>Faded or torn? We recreate the feeling in colour; you approve the preview first.</li>
+        <li><b>Timeline set</b>First baby, first day of school, graduation — a row of minis that grows with them.</li>
+        <li><b>Pet + keychain</b>Your pet as a mini figure for home, and a keychain mini to carry everywhere.</li>
+      </ul>
+    </div>
+  </div></section>
+
+</div>
+<div class="page" data-page="how" id="how">
+  <!-- HOW -->
+  <section><div class="wrap">
+    <p class="label">How it works</p><h2>From your photo to your door</h2>
+    <p class="sub">One simple order form in six steps — then we design, you approve, and we make it. No studio visit, no scan.</p>
+    <div class="how">
+      <div><span class="num">Step 1</span><h3>Upload photo</h3><p>Required to begin. Minimum resolution 1600 × 900px — send the original photo or drawing, not a screenshot.</p></div>
+      <div><span class="num">Step 2</span><h3>Choose product</h3><p>Mini Figure, Photo Magnet, Mini Keychain or Drawing to 3D — plus your brief: names, colours, caption.</p></div>
+      <div><span class="num">Step 3</span><h3>Contact details</h3><p>Your name, email and mobile — your preview is emailed here in 1 working day.</p></div>
+      <div><span class="num">Step 4</span><h3>Delivery address</h3><p>Where your mini is delivered, tracked to your door in Singapore. A gift? Use their address.</p></div>
+      <div><span class="num">Step 5</span><h3>Checklist &amp; T&amp;C</h3><p>Check the list — your photo, original designs, cartoon likeness — and accept the Terms &amp; Conditions.</p></div>
+      <div><span class="num">Step 6</span><h3>Order submission</h3><p>Review your order and submit. No payment on this page.</p></div>
+      <div><span class="num">Then</span><h3>See your preview</h3><p>Full view in 1 working day, one free revision. Nothing is made until you confirm it.</p></div>
+      <div><span class="num">Then</span><h3>We make it</h3><p>Confirm your preview and your mini is ready in 3–5 working days.</p></div>
+    </div>
+  </div></section>
+
+
+</div>
+<div class="page" data-page="about" id="about">
+  <!-- ABOUT -->
+  <section><div class="wrap"><div class="about">
+    <div>
+      <p class="label">Our story</p>
+      <h2>A small family studio, making memories mini.</h2>
+      <p class="body">My Mini Moment is a family-run studio in Singapore. We turn the photographs and drawings you treasure — a wedding day, a first baby, grandparents laughing, a child’s crayon rocket — into small keepsakes you can hold, gift and keep close.</p>
+      <p class="body">Customise is our craft: your photo or drawing, your names, your colours, your caption. Every piece begins as a preview you approve, so the smile arrives exactly as you imagined it.</p>
+      <p class="sig">Your moment, made mini.</p>
+    </div>
+    <img data-hatch-src="assets/about-studio.webp" alt="Inside the My Mini Moment studio: wooden shelves of mini figures and framed family photos, with a mini figure, photo magnet and keychain on the work table" src="blob:null/4ebc55c0-3064-4622-a890-0235564cc82c">
+  </div>
+  <div class="beliefs">
+    <div><span class="num">Our motto</span><h3>Not a statue. A smile, made mini.</h3><p>We capture the feeling, not just the face — the laugh, the pose, the red dress, the dinosaur ice cream.</p></div>
+    <div><span class="num">Our ideals</span><h3>Honest, original, personal</h3><p>Your own photos and drawings, original designs only, and a preview you approve before anything is made. Your photo is used only for your order.</p></div>
+    <div><span class="num">Our memories</span><h3>Old moments, kept close</h3><p>Weddings, first babies, graduations, grandparents, beloved pets, a child’s drawing — and old, faded photographs brought back in colour.</p></div>
+  </div>
+  </div></section>
+
+</div>
+<div class="page" data-page="create" id="create">
+  <!-- ORDER STEP 1 · UPLOAD -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 1 of 6</p><h2>Upload your photo</h2>
+    <p class="sub">Your photo or drawing is required to begin. Send the original file — clear faces and good light work best, full body if you have it. For drawings, photograph the page flat in daylight.</p>
+
+    <div class="create-box">
+      <div class="flowbar" id="flowbar">
+        <div class="on">1 · Upload photo</div><div>2 · Choose product</div><div>3 · Contact details</div><div>4 · Delivery address</div><div>5 · Checklist &amp; T&amp;C</div><div>6 · Order submission</div>
+      </div>
+
+      <div class="pane on" id="pane1">
+        <div class="grid">
+          <div>
+            <label class="f">My photo or drawing <span class="note">(required)</span></label>
+            <div class="drop" id="dropZone">
+              <img id="photoPreview" data-hatch-src="assets/family.jpg" alt="My chosen photo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="">
+              <p id="photoName">Sample photograph — upload my own photo or drawing to begin</p>
+              <p class="resstatus" id="resStatus" aria-live="polite"></p>
+              <label class="btn small ghost" for="photoInput" style="cursor:pointer">Upload my photo / drawing</label>
+              <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden="">
+              <p class="note" style="margin:12px 0 0">or drag and drop the file here</p>
+              <p class="hint" id="photoHint" role="alert"></p>
+            </div>
+          </div>
+          <div>
+            <div class="resbox">
+              <h3>Minimum resolution required</h3>
+              <p><b>1600 × 900 pixels</b> or larger, either way round — a normal phone photo is plenty. JPG, PNG or WebP, up to 25&nbsp;MB.</p>
+              <p>Please send the <b>original</b>, not a screenshot or a forwarded, compressed copy. Bigger is better: 2000px+ keeps faces, outfits and little details clear in your mini.</p>
+              <p>Old or faded photo smaller than this? <a href="mailto:admin@myminimomentsg.com">Email us first</a> — we will tell you honestly if we can recreate the feeling from it.</p>
+            </div>
+            <label class="f" for="occasion">My occasion</label>
+            <select id="occasion">
+              <option>My Family</option><option>My Marriage</option><option>My First Born</option>
+              <option>My Graduation</option><option>My Anniversary</option><option>My Pet</option>
+              <option>My Holiday</option><option>My Old Photos</option><option>My Best Friends</option>
+              <option>My Timeline</option><option value="My Child's Drawing">My Child’s Drawing</option><option>My Own Sketch</option>
+            </select>
+            <ul class="tips">
+              <li>Everyone you want in the mini, in one photo</li>
+              <li>Faces clear and not covered; full body if you have it</li>
+              <li>Your pet, props and favourite outfits welcome</li>
+            </ul>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Step 1 of 6</small><span>Upload photo</span></div>
+          <button class="btn" id="toProduct">Continue · Choose product</button>
+        </div>
+        <p class="note" style="margin-top:10px">Nothing to pay on this page. Photo / drawing used only for my order, never shared or sold, deleted after production on request. Prototype — no real order is sent.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="choose" id="choose-product">
+  <!-- ORDER STEP 2 · CHOOSE PRODUCT -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 2 of 6</p><h2>Choose your product</h2>
+    <p class="sub">Pick your mini and tell us how to make it yours — names, colours, caption, who must be in it.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="on">2 · Choose product</div><div>3 · Contact details</div><div>4 · Delivery address</div><div>5 · Checklist &amp; T&amp;C</div><div>6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane2">
+        <div class="grid">
+          <div>
+            <label class="f">My photo or drawing</label>
+            <div class="drop">
+              <img id="productPreview" data-hatch-src="assets/family.jpg" alt="My uploaded photo, shown with my chosen product" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="">
+              <p id="productPhotoName">Sample photograph</p>
+              <p class="resstatus" id="resStatus2" aria-live="polite"></p>
+              <button type="button" class="btn small ghost" id="changePhoto">Change photo</button>
+            </div>
+            <label class="f" for="brief">My brief <span class="note">(caption, who, keep outfits, add my pet…)</span></label>
+            <textarea id="brief" maxlength="140" placeholder="e.g. Ah Ma &amp; Ah Gong, 50 years together — keep her red dress · or: my son’s rocket, keep his colours"></textarea>
+          </div>
+          <div>
+            <label class="f">Choose my mini</label>
+            <div class="pickgrid" id="productPicks"><button type="button" class="pick sel" data-pick="figure-single"><b>Mini Figure · 60mm</b><span>One person or pet</span> · <span class="pp">$39.90</span></button><button type="button" class="pick" data-pick="figure-group"><b>Mini Figure · 80mm</b><span>Couple / group</span> · <span class="pp">$49.90</span></button><button type="button" class="pick" data-pick="magnet-noframe"><b>Photo Magnet · No frame</b><span>Die-cut magnet</span> · <span class="pp">$24.90</span></button><button type="button" class="pick" data-pick="magnet-framed"><b>Photo Magnet · With frame</b><span>Framed magnet</span> · <span class="pp">$29.90</span></button><button type="button" class="pick" data-pick="drawing-60"><b>Drawing to 3D · 60mm</b><span>Child's drawing / sketch</span> · <span class="pp">$29.90</span></button><button type="button" class="pick" data-pick="drawing-80"><b>Drawing to 3D · 80mm</b><span>Bigger, more detail</span> · <span class="pp">$39.90</span></button><button type="button" class="pick wide" data-pick="keychain"><b>Mini Keychain · 40mm</b><span>Bag or keys</span> · <span class="pp">$19.90</span></button></div>
+            <div id="frameColours" hidden="">
+              <label class="f">My frame colour</label>
+              <div class="chiprow">
+                <button type="button" class="swatch sel" data-frame-colour="Warm white"><i aria-hidden="true"></i>Warm white</button>
+                <button type="button" class="swatch" data-frame-colour="Wood"><i aria-hidden="true"></i>Wood</button>
+                <button type="button" class="swatch" data-frame-colour="Terracotta"><i aria-hidden="true"></i>Terracotta</button>
+              </div>
+            </div>
+            <label class="f">How many?</label>
+            <div class="qtyrow">
+              <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+              <b id="qtyVal">1</b>
+              <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+              <span class="note">Extra copies for loved ones</span>
+            </div>
+            <p class="note" style="margin-top:18px">Gift box + card $4.90 · rush +$8 — just say so in my brief.</p>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Estimated total</small><span id="total1">$39.90</span></div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn ghost" id="backToUpload">Back</button>
+            <button class="btn" id="toContact">Continue · Contact details</button>
+          </div>
+        </div>
+        <p class="note" style="margin-top:10px">No payment here — we email your preview first, and making starts only after you confirm it.</p>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="details" id="my-details">
+  <!-- ORDER STEP 3 · CONTACT DETAILS -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 3 of 6</p><h2>Contact details</h2>
+    <p class="sub">Where we email your preview, and how we reach you about your moment.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="done">2 · Choose product</div><div class="on">3 · Contact details</div><div>4 · Delivery address</div><div>5 · Checklist &amp; T&amp;C</div><div>6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane3">
+        <div class="grid">
+          <div>
+            <label class="f" for="dName">My name</label>
+            <input type="text" id="dName" autocomplete="name" placeholder="My full name">
+            <label class="f" for="dSurname">My surname <span class="note">(for my order number)</span></label>
+            <input type="text" id="dSurname" autocomplete="family-name" placeholder="e.g. Lim">
+            <label class="f" for="dEmail">My email <span class="note">(preview sent here)</span></label>
+            <input type="email" id="dEmail" autocomplete="email" placeholder="me@example.com">
+            <label class="f" for="dPhone">My mobile number</label>
+            <input type="tel" id="dPhone" autocomplete="tel" inputmode="tel" placeholder="e.g. 9123 4567">
+            <p class="hint" id="detailsHint" role="alert"></p>
+          </div>
+          <div>
+            <h3 style="font-size:26px">My moment</h3>
+            <div class="summary" id="summary3"></div>
+            <p class="note">We email my preview in <b>1 working day</b>. Making starts only after I confirm it, then ready in <b>3–5 working days</b>.</p>
+            <p class="note">My order number is my surname + last 4 digits of my mobile.</p>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Step 3 of 6</small><span>Contact details</span></div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn ghost" id="backToProduct">Back</button>
+            <button class="btn" id="toDelivery">Continue · Delivery address</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="delivery" id="delivery-address">
+  <!-- ORDER STEP 4 · DELIVERY ADDRESS -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 4 of 6</p><h2>Delivery address</h2>
+    <p class="sub">Where your mini is delivered, tracked to your door in Singapore.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="done">2 · Choose product</div><div class="done">3 · Contact details</div><div class="on">4 · Delivery address</div><div>5 · Checklist &amp; T&amp;C</div><div>6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane4">
+        <div class="grid">
+          <div>
+            <label class="f" for="dAddr">My delivery address</label>
+            <textarea id="dAddr" autocomplete="street-address" placeholder="Block, street, unit"></textarea>
+            <label class="f" for="dPostal">My postal code</label>
+            <input type="text" id="dPostal" inputmode="numeric" maxlength="6" placeholder="6-digit postal code">
+            <p class="hint" id="deliveryHint" role="alert"></p>
+            <p class="note">Sending it as a gift? Put the recipient’s address here and say so in your brief — gift box + card $4.90.</p>
+          </div>
+          <div>
+            <h3 style="font-size:26px">My moment</h3>
+            <div class="summary" id="summary4"></div>
+            <p class="note">After you submit, we email your preview in <b>1 working day</b>. Confirm it, and your mini is made in <b>3–5 working days</b>, then tracked to this address.</p>
+            <p class="note">No payment on this page.</p>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Step 4 of 6</small><span>Delivery address</span></div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn ghost" id="backToContact">Back</button>
+            <button class="btn" id="toChecklist">Continue · Checklist &amp; T&amp;C</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="checklist" id="checklist">
+  <!-- ORDER STEP 5 · CHECKLIST & T&C -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 5 of 6</p><h2>Checklist &amp; T&amp;C</h2>
+    <p class="sub">One last check before you submit — please read the list, then accept our Terms &amp; Conditions.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="done">2 · Choose product</div><div class="done">3 · Contact details</div><div class="done">4 · Delivery address</div><div class="on">5 · Checklist &amp; T&amp;C</div><div>6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane5">
+        <div class="grid">
+          <div>
+            <fieldset class="checks" style="margin-top:0">
+              <legend>My checklist</legend>
+              <ul class="checklist" style="margin:10px 0 4px">
+                <li>My photo or drawing is mine to share — I own it, or have permission from the people in it / the artist.</li>
+                <li>It meets the minimum resolution (1600 × 900px) and is the original, not a screenshot.</li>
+                <li>No licensed characters, brands, logos or celebrities — original designs only; clothing logos simplified or removed.</li>
+                <li>I understand it’s a fun cartoon mini — recognisable, not an exact likeness, and colours may vary slightly from screen.</li>
+                <li>If this is for a child — or a child’s drawing — I’m their parent or guardian (or no child is involved).</li>
+                <li>My contact details and delivery address are correct, and I’ll approve my preview before making begins.</li>
+              </ul>
+              <label class="confirm-all"><input type="checkbox" class="s5check"><span><b>I have checked the list above and I accept the Terms &amp; Conditions.</b></span></label>
+              <p class="hint" id="tcHint" role="alert"></p>
+            </fieldset>
+            <details style="margin-top:18px"><summary style="font-size:21px">Terms &amp; Conditions</summary>
+              <p>By sharing a photo you confirm you own it or have permission from the people in it; orders for children are placed by a parent or guardian. Personal keepsakes only, in original generic designs — no licensed characters, brands, logos, celebrities, or airline, school or club logos; clothing logos are simplified or removed. Your photo is used only to make your order, never shared or sold, and deleted after production on request. Approving your preview confirms the design to be made. Figures are stylised cartoon raised-relief standees, recognisable not photorealistic; colours may vary slightly from screen. No payment is taken on this page; your preview is emailed in 1 working day and making takes 3–5 working days after you confirm it.</p>
+            </details>
+          </div>
+          <div>
+            <h3 style="font-size:26px">My moment</h3>
+            <div class="summary" id="summary5"></div>
+            <p class="note">Something to change? Use Back — your photo and details stay filled in.</p>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Step 5 of 6</small><span>Checklist &amp; T&amp;C</span></div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn ghost" id="backToDelivery">Back</button>
+            <button class="btn" id="toSubmission">Continue · Order submission</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="submission" id="order-submission">
+  <!-- ORDER STEP 6 · ORDER SUBMISSION -->
+  <section><div class="wrap">
+    <p class="label">Order form · Step 6 of 6</p><h2>Order submission</h2>
+    <p class="sub">Everything look right? Submit your order and we’ll start designing your preview.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="done">2 · Choose product</div><div class="done">3 · Contact details</div><div class="done">4 · Delivery address</div><div class="done">5 · Checklist &amp; T&amp;C</div><div class="on">6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane6">
+        <div class="grid">
+          <div>
+            <label class="f">My photo or drawing</label>
+            <div class="drop">
+              <img id="submissionPreview" data-hatch-src="assets/family.jpg" alt="My uploaded photo for this order" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="">
+              <p id="submissionPhotoName">Sample photograph</p>
+              <p class="resstatus" id="resStatus3" aria-live="polite"></p>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:26px">My order</h3>
+            <div class="summary" id="summary6"></div>
+            <p class="note">We email your preview in <b>1 working day</b> — one free revision. Confirm it, and your mini is made in <b>3–5 working days</b>, then tracked to your delivery address.</p>
+            <p class="note">No payment on this page. Prototype — no real order is sent.</p>
+            <p class="hint" id="submitHint" role="alert"></p>
+          </div>
+        </div>
+        <div class="totalbar">
+          <div class="t"><small>Step 6 of 6</small><span>Order submission</span></div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn ghost" id="backToChecklist">Back</button>
+            <button class="btn" id="submitBtn">Submit my order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="submitted" id="order-submitted">
+  <!-- ORDER SUBMITTED -->
+  <section><div class="wrap">
+    <p class="label">Order form · Done</p><h2>Order submitted</h2>
+    <p class="sub">Your moment is with our studio now.</p>
+    <div class="create-box">
+      <div class="flowbar">
+        <div class="done">1 · Upload photo</div><div class="done">2 · Choose product</div><div class="done">3 · Contact details</div><div class="done">4 · Delivery address</div><div class="done">5 · Checklist &amp; T&amp;C</div><div class="done">6 · Order submission</div>
+      </div>
+      <div class="pane on" id="pane7">
+        <div class="success">
+          <h3>Thank you!</h3>
+          <p class="note" style="font-size:15.5px">Order <b id="orderRef">—</b> · <span id="successLine">Your preview will be emailed in 1 working day.</span></p>
+          <div class="track">
+            <div><i></i>Order received</div>
+            <div><i></i>Preview emailed<br>in 1 working day</div>
+            <div><i></i>Confirm · we make it<br>3–5 working days</div>
+          </div>
+          <p class="note"><b>Your moment, made mini.</b> Check your email for the preview to confirm.</p>
+          <div class="btnrow" style="justify-content:center">
+            <button class="btn" id="againBtn">Create another moment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</div>
+<div class="page" data-page="faq" id="faq">
+  <!-- FAQ -->
+  <section><div class="wrap">
+    <p class="label">FAQ</p><h2>Questions, answered</h2>
+    <p class="sub">Everything you need to know before you begin.</p>
+    <div class="faq">
+      <details><summary>Will it look exactly like me?</summary>
+        <p>Recognisable, yes — exact, no, by design. We keep hair, outfits, pose and props, then stylise it into a smiling cartoon mini. Not a statue, not a studio scan. You approve the preview before anything is made.</p></details>
+      <details><summary>What happens after I submit my order?</summary>
+        <p>We email your preview in 1 working day, with one free revision. Confirm it, and we make your mini in 3–5 working days and track it to your door. No payment is taken on this page. Online only, Singapore.</p></details>
+      <details><summary>How does Drawing to 3D work?</summary>
+        <p>Photograph the drawing flat in daylight — crayon, pencil, marker, a first sketch — and upload it. We keep the wobbly lines and colours that make it theirs, and print it as a raised-relief standee, 60mm ($29.90) or 80mm ($39.90). You approve the preview before anything is made. Original drawings only, please — no copied characters or logos.</p></details>
+      <details><summary>What photo works? Is there a minimum resolution?</summary>
+        <p>Yes — minimum 1600 × 900 pixels, either way round, in JPG, PNG or WebP. A normal phone photo is plenty; please send the original, not a screenshot or a forwarded, compressed copy. Clear faces, good light, full body if you have it. Old, faded photos are welcome too — if yours is smaller than the minimum, email us first and we will tell you honestly if we can recreate the feeling from it.</p></details>
+      <details><summary>How do I order?</summary>
+        <p>Six steps on one order form: 1) upload your photo or drawing, 2) choose your product, 3) contact details, 4) delivery address, 5) checklist &amp; T&amp;C accepted, 6) order submission. Then we email your preview in 1 working day.</p></details>
+      <details><summary>Whose photo, and can you make a character or logo?</summary>
+        <p>Your own photo, or one you have permission to use — for a personal keepsake. Original designs only: no licensed characters, brands, logos or celebrities; clothing logos are simplified or removed. Your photo is used only for your order, never shared or sold, and deleted after production on request.</p></details>
+    </div>
+  </div></section>
+
+</div>
+<div class="page" data-page="contact" id="contact">
+  <!-- CONTACT -->
+  <div class="contact"><div class="wrap">
+    <p class="label">Contact</p>
+    <div class="row">
+      <h2>Questions about<br>your moment?</h2>
+      <div>
+        <a class="mail" href="mailto:admin@myminimomentsg.com">admin@myminimomentsg.com</a>
+        <p class="note" style="margin-top:10px">Online only · Singapore<br>Preview in 1 working day · made in 3–5 working days</p>
+      </div>
+    </div>
+  </div></div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html">My <span style="color:#d98a5f">Mini</span> Moment</a>
+        <p><b>Not a statue. A smile, made mini.</b> We capture the feeling, not just the face.</p>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html">My Mini Figure</a></li>
+        <li><a href="shop.html">My Photo Magnet</a></li>
+        <li><a href="shop.html">My Mini Keychain</a></li>
+        <li><a href="shop.html">My Drawing to 3D</a></li>
+        <li><a href="create.html">Create my moment</a></li>
+      </ul></div>
+      <div><h4>Studio</h4><ul>
+        <li><a href="about.html">Our story</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="mailto:admin@myminimomentsg.com">admin@myminimomentsg.com</a></li>
+      </ul></div>
+    </div>
+
+    <div class="sitepages">
+      
+      
+    </div>
+    <p class="fine"><b>Terms.</b> By sharing a photo you confirm you own it or have permission from the people in it; orders for children are placed by a parent or guardian. Personal keepsakes only, in original generic designs — no licensed characters, brands, logos, celebrities, or airline, school or club logos; clothing logos are simplified or removed. Your photo is used only to make your order, never shared or sold, and deleted after production on request. Approving your preview confirms the design to be made. Figures are stylised cartoon raised-relief standees, recognisable not photorealistic; colours may vary slightly from screen. Prototype shop — ordering here is a demonstration.</p>
+  </div>
+</footer>
+
+<div class="sticky-create" id="stickyCreate">
+  <a class="btn" href="create.html">Create my moment</a>
+</div>
+
+
+<script data-hatch-cvm-bundle="" nonce="">(() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toCommonJS = (from) => {
+    var entry = (__moduleCache ??= new WeakMap).get(from), desc;
+    if (entry)
+      return entry;
+    entry = __defProp({}, "__esModule", { value: true });
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (var key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(entry, key))
+          __defProp(entry, key, {
+            get: __accessProp.bind(from, key),
+            enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+          });
+    }
+    __moduleCache.set(from, entry);
+    return entry;
+  };
+  var __moduleCache;
+
+  // src/prelude.ts
+  var exports_prelude = {};
+
+  // src/tunnel-url.ts
+  var B64_CHUNK = 32768;
+  function computeSelfBaseDir(selfHref) {
+    if (!selfHref)
+      return "";
+    let h = selfHref;
+    const hash = h.indexOf("#");
+    if (hash >= 0)
+      h = h.slice(0, hash);
+    const q = h.indexOf("?");
+    if (q >= 0)
+      h = h.slice(0, q);
+    const slash = h.lastIndexOf("/");
+    return slash >= 0 ? h.slice(0, slash + 1) : "";
+  }
+  function isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!selfBaseDir || !u.startsWith(selfBaseDir))
+      return false;
+    if (u === selfHref)
+      return false;
+    return !objectUrls.has(u);
+  }
+  function isExternalUrl(u, selfBaseDir, selfHref, objectUrls) {
+    if (!u)
+      return false;
+    if (u.startsWith("#"))
+      return true;
+    if (isSelfOriginUrl(u, selfBaseDir, selfHref, objectUrls))
+      return false;
+    if (u.startsWith("data:") || u.startsWith("blob:"))
+      return true;
+    if (u.startsWith("about:") || u.startsWith("javascript:"))
+      return true;
+    if (u.startsWith("//"))
+      return true;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u)) {
+      return true;
+    }
+    return false;
+  }
+  function ownObjectUrl(scriptUrl, objectUrls) {
+    const href = typeof scriptUrl === "string" ? scriptUrl : scriptUrl instanceof URL ? scriptUrl.href : null;
+    return href !== null && href.startsWith("blob:") && objectUrls.has(href) ? href : null;
+  }
+  var WORKER_TUNNEL_SHIM = [
+    "self.__tunnel=self.__tunnel||{",
+    "fetch:function(){return self.fetch.apply(self,arguments)},",
+    "XHR:self.XMLHttpRequest,WebSocket:self.WebSocket,EventSource:self.EventSource,",
+    "Worker:self.Worker,import:function(s){return import(s)},",
+    "Image:function(w,h){return new Image(w,h)},",
+    "sendBeacon:function(){return false},",
+    "getStyle:function(x){if(x==null)return x;try{return x.style}catch(e){return undefined}},",
+    "setStyle:function(x,n,v){x.style[n]=v},",
+    "setUrlProp:function(x,n,v){x[n]=v;return v},",
+    "setAttr:function(x){return x.setAttribute.apply(x,[].slice.call(arguments,1))},",
+    "setAttrNS:function(x){return x.setAttributeNS.apply(x,[].slice.call(arguments,1))},",
+    "setInnerHTML:function(x,v,w){x[w||'innerHTML']=v},",
+    "setStyleText:function(x,v){x.textContent=v},",
+    "insertAdjacentHTML:function(x,p,v){return x.insertAdjacentHTML(p,v)},",
+    `_importMeta:{url:self.location.href}};
+`
+  ].join("");
+  function isWorkerScriptBlob(obj) {
+    return obj instanceof Blob && (obj.type === "" || /javascript|ecmascript/i.test(obj.type));
+  }
+  function workerScriptBlob(script) {
+    return new Blob([WORKER_TUNNEL_SHIM, script], { type: "text/javascript" });
+  }
+  function normalizeToRelPath(u, selfBaseDir) {
+    let s = u;
+    if (selfBaseDir && s.startsWith(selfBaseDir)) {
+      s = s.slice(selfBaseDir.length);
+    }
+    s = s.replace(/^\.\//, "");
+    s = s.replace(/^\/+/, "");
+    return s;
+  }
+  function blobRequestPath(cacheKey) {
+    if (!cacheKey.startsWith("blobs/"))
+      return cacheKey;
+    const query = cacheKey.indexOf("?");
+    return query < 0 ? cacheKey : cacheKey.slice(0, query);
+  }
+  function blobInner(base, NativeURL) {
+    if (base == null)
+      return null;
+    const s = typeof base === "string" ? base : base instanceof NativeURL ? base.href : String(base);
+    return s.startsWith("blob:") ? s.slice("blob:".length) : null;
+  }
+  var OPAQUE_BLOB_ORIGIN = "https://hatch-cvm-opaque.invalid";
+  function isAbsoluteUrlString(s, NativeURL) {
+    try {
+      new NativeURL(s);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function resolveAgainstBlobBase(u, base, NativeURL) {
+    const inner = blobInner(base, NativeURL);
+    if (inner === null)
+      return null;
+    if (isAbsoluteUrlString(inner, NativeURL)) {
+      return new NativeURL("blob:" + new NativeURL(u, inner).href);
+    }
+    const slash = inner.indexOf("/");
+    const token = slash >= 0 ? inner.slice(0, slash) : inner;
+    const path = slash >= 0 ? inner.slice(slash) : "/";
+    const resolved = new NativeURL(u, OPAQUE_BLOB_ORIGIN + path);
+    return new NativeURL("blob:" + token + resolved.pathname + resolved.search + resolved.hash);
+  }
+  function resolveTunnelUrl(url, base, selfHref, NativeURL) {
+    const u = url == null ? "" : typeof url === "string" ? url : url instanceof NativeURL ? url.href : String(url);
+    const uAbsolute = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//");
+    if (base !== undefined && base !== null && !uAbsolute) {
+      const viaBlob = resolveAgainstBlobBase(u, base, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+      return new NativeURL(u, base);
+    }
+    if (!uAbsolute && selfHref) {
+      const viaBlob = resolveAgainstBlobBase(u, selfHref, NativeURL);
+      if (viaBlob !== null)
+        return viaBlob;
+    }
+    return base === undefined ? new NativeURL(u) : new NativeURL(u, base);
+  }
+  function bytesToBase64(bytes) {
+    const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+    let s = "";
+    for (let i = 0;i < u8.length; i += B64_CHUNK) {
+      s += String.fromCharCode.apply(null, Array.from(u8.subarray(i, i + B64_CHUNK)));
+    }
+    return btoa(s);
+  }
+  function base64ToBytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0;i < bin.length; i++)
+      out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function importMetaUrl(selfHref, selfBaseDir) {
+    return selfBaseDir ? `${selfBaseDir}assets/cvm-bundle.js` : selfHref;
+  }
+
+  // src/download-links.ts
+  function installDownloadLinks(fetchAsset, isExternalUrl, revokeDelayMs) {
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor?.hasAttribute("download"))
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href || isExternalUrl(href))
+        return;
+      event.preventDefault();
+      const filename = anchor.download || resourceFilename(href);
+      (async () => {
+        const response = await fetchAsset(href);
+        if (!response.ok) {
+          throw new Error(`Artifact download failed: HTTP ${response.status}`);
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        link.hidden = true;
+        document.body.appendChild(link);
+        try {
+          link.click();
+        } finally {
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), revokeDelayMs);
+        }
+      })().catch((error) => reportError(error));
+    });
+  }
+  function resourceFilename(href) {
+    const path = new URL(href, document.baseURI).pathname;
+    const name = path.slice(path.lastIndexOf("/") + 1);
+    try {
+      return decodeURIComponent(name);
+    } catch {
+      return name;
+    }
+  }
+
+  // src/fragment-links.ts
+  function installFragmentLinks() {
+    if (!location.href.startsWith("blob:null/"))
+      return;
+    const NativeURL = URL;
+    const pushState = history.pushState.bind(history);
+    const replaceState = history.replaceState.bind(history);
+    window.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const anchor = event.composedPath().find((node) => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.hasAttribute("download"))
+        return;
+      const targetName = anchor.getAttribute("target") ?? document.querySelector("base[target]")?.getAttribute("target") ?? "";
+      if (targetName !== "" && targetName.toLowerCase() !== "_self")
+        return;
+      const href = anchor.getAttribute("href");
+      if (!href?.startsWith("#"))
+        return;
+      const oldURL = location.href;
+      const nextURL = new NativeURL(href, oldURL);
+      event.preventDefault();
+      const changed = nextURL.href !== oldURL;
+      if (changed) {
+        pushState(null, "", nextURL.href);
+      } else {
+        replaceState(null, "", nextURL.href);
+      }
+      window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+      const target = fragmentTarget(nextURL.hash);
+      if (target) {
+        target.scrollIntoView();
+        if (target !== document.documentElement && (target instanceof HTMLElement || target instanceof SVGElement)) {
+          const hadTabIndex = target.hasAttribute("tabindex");
+          if (!hadTabIndex)
+            target.setAttribute("tabindex", "-1");
+          target.focus({ preventScroll: true });
+          if (!hadTabIndex)
+            target.removeAttribute("tabindex");
+        }
+      }
+      if (changed) {
+        queueMicrotask(() => window.dispatchEvent(new HashChangeEvent("hashchange", {
+          oldURL,
+          newURL: nextURL.href
+        })));
+      }
+    });
+  }
+  function fragmentTarget(hash) {
+    const bytes = hash.slice(1).replace(/%([0-9a-f]{2})/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
+    const fragment = new TextDecoder().decode(Uint8Array.from(bytes, (byte) => byte.charCodeAt(0)));
+    if (fragment === "")
+      return document.documentElement;
+    const idTarget = document.getElementById(fragment);
+    if (idTarget)
+      return idTarget;
+    const namedTarget = Array.from(document.getElementsByName(fragment)).find((node) => node instanceof HTMLAnchorElement);
+    return namedTarget ?? (fragment.toLowerCase() === "top" ? document.documentElement : null);
+  }
+
+  // src/prelude.ts
+  (function installTunnel() {
+    installFragmentLinks();
+    let port = null;
+    let portReadyResolve = null;
+    const portReady = new Promise((res) => {
+      portReadyResolve = res;
+    });
+    const pending = new Map;
+    const openWs = new Map;
+    function newId() {
+      return Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    }
+    function bytesToB64(bytes) {
+      return bytesToBase64(bytes);
+    }
+    function b64ToBytes(b64) {
+      return base64ToBytes(b64);
+    }
+    async function httpReq(method, path, body, headers) {
+      const p = port ?? await portReady;
+      const id = newId();
+      const headerArr = [];
+      if (headers) {
+        const h = new Headers(headers);
+        h.forEach((v, k) => headerArr.push([k, v]));
+      }
+      let bodyB64 = "";
+      if (body != null && body !== "") {
+        let bytes;
+        if (typeof body === "string") {
+          bytes = new TextEncoder().encode(body);
+        } else if (body instanceof ArrayBuffer) {
+          bytes = new Uint8Array(body);
+        } else if (body instanceof Uint8Array) {
+          bytes = body;
+        } else if (body instanceof Blob) {
+          bytes = new Uint8Array(await body.arrayBuffer());
+        } else if (body instanceof FormData) {
+          const boundary = "----HatchBoundary" + Math.random().toString(36).slice(2);
+          let s = "";
+          for (const [k, v] of body.entries()) {
+            s += `--${boundary}\r
+Content-Disposition: form-data; name="${k}"`;
+            if (v instanceof File) {
+              s += `; filename="${v.name}"\r
+Content-Type: ${v.type || "application/octet-stream"}\r
+\r
+`;
+              const fb = new Uint8Array(await v.arrayBuffer());
+              s += new TextDecoder("latin1").decode(fb);
+            } else {
+              s += `\r
+\r
+${v}`;
+            }
+            s += `\r
+`;
+          }
+          s += `--${boundary}--\r
+`;
+          bytes = new TextEncoder().encode(s);
+          headerArr.push([
+            "content-type",
+            `multipart/form-data; boundary=${boundary}`
+          ]);
+        } else {
+          bytes = new TextEncoder().encode(String(body));
+        }
+        bodyB64 = bytesToB64(bytes);
+      }
+      return new Promise((resolve, reject) => {
+        pending.set(id, {
+          resolve: (msg) => {
+            if (msg.error) {
+              reject(new Error(msg.error.message ?? "tunnel error"));
+              return;
+            }
+            resolve({
+              status: msg.status,
+              headers: msg.headers,
+              bytes: msg.bodyB64 ? b64ToBytes(msg.bodyB64) : new Uint8Array(0)
+            });
+          },
+          reject
+        });
+        p.postMessage({
+          type: "http.req",
+          id,
+          method,
+          path,
+          headers: headerArr,
+          bodyB64
+        });
+      });
+    }
+    async function tunnelFetch(input, init) {
+      let urlStr;
+      let method = init?.method ?? "GET";
+      let headers = init?.headers;
+      let body = init?.body;
+      if (input instanceof Request) {
+        urlStr = input.url;
+        method = init?.method ?? input.method;
+        headers = init?.headers ?? input.headers;
+        if (body == null && input.body) {
+          body = await input.arrayBuffer();
+        }
+      } else {
+        urlStr = String(input);
+      }
+      if (isExternalUrl2(urlStr)) {
+        return originalFetch(input, init);
+      }
+      const relPath = normalizeToRelPath2(urlStr);
+      const r = await httpReq(method, relPath, body ?? null, headers);
+      const respHeaders = new Headers;
+      for (const [k, v] of r.headers ?? [])
+        respHeaders.set(k, v);
+      return new Response(r.bytes, {
+        status: r.status,
+        headers: respHeaders
+      });
+    }
+
+    class TunnelWebSocket extends EventTarget {
+      readyState = 0;
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSING = 2;
+      static CLOSED = 3;
+      CONNECTING = 0;
+      OPEN = 1;
+      CLOSING = 2;
+      CLOSED = 3;
+      url;
+      binaryType = "blob";
+      bufferedAmount = 0;
+      protocol = "";
+      extensions = "";
+      onopen = null;
+      onmessage = null;
+      onclose = null;
+      onerror = null;
+      _id;
+      constructor(urlIn, _protocols) {
+        super();
+        const urlStr = String(urlIn);
+        this.url = urlStr;
+        this._id = newId();
+        openWs.set(this._id, this);
+        const path = normalizeToRelPath2(urlStr);
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.open", id: this._id, path });
+        })();
+      }
+      _handle(msg) {
+        if (msg.type === "ws.opened") {
+          this.readyState = 1;
+          const ev = new Event("open");
+          this.onopen?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.message") {
+          const bytes = msg.dataB64 ? b64ToBytes(msg.dataB64) : new Uint8Array(0);
+          let data;
+          if (msg.binary) {
+            data = this.binaryType === "arraybuffer" ? bytes.buffer : new Blob([bytes]);
+          } else {
+            data = new TextDecoder().decode(bytes);
+          }
+          const ev = new MessageEvent("message", { data });
+          this.onmessage?.(ev);
+          this.dispatchEvent(ev);
+        } else if (msg.type === "ws.closed") {
+          this.readyState = 3;
+          const ev = new CloseEvent("close", {
+            code: msg.code ?? 1000,
+            reason: msg.reason ?? ""
+          });
+          this.onclose?.(ev);
+          this.dispatchEvent(ev);
+          openWs.delete(this._id);
+        } else if (msg.type === "ws.error") {
+          const ev = new Event("error");
+          this.onerror?.(ev);
+          this.dispatchEvent(ev);
+        }
+      }
+      send(data) {
+        (async () => {
+          const p = port ?? await portReady;
+          let bytes;
+          let binary = false;
+          if (typeof data === "string") {
+            bytes = new TextEncoder().encode(data);
+          } else if (data instanceof Blob) {
+            bytes = new Uint8Array(await data.arrayBuffer());
+            binary = true;
+          } else if (data instanceof ArrayBuffer) {
+            bytes = new Uint8Array(data);
+            binary = true;
+          } else if (ArrayBuffer.isView(data)) {
+            bytes = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+            binary = true;
+          } else {
+            bytes = new TextEncoder().encode(String(data));
+          }
+          p.postMessage({
+            type: "ws.send",
+            id: this._id,
+            dataB64: bytesToB64(bytes),
+            binary
+          });
+        })();
+      }
+      close(code, reason) {
+        (async () => {
+          const p = port ?? await portReady;
+          p.postMessage({ type: "ws.close", id: this._id, code, reason });
+        })();
+      }
+      addEventListener(type, listener, options) {
+        super.addEventListener(type, listener, options);
+      }
+    }
+
+    class TunnelXHR extends EventTarget {
+      static UNSENT = 0;
+      static OPENED = 1;
+      static HEADERS_RECEIVED = 2;
+      static LOADING = 3;
+      static DONE = 4;
+      UNSENT = 0;
+      OPENED = 1;
+      HEADERS_RECEIVED = 2;
+      LOADING = 3;
+      DONE = 4;
+      readyState = 0;
+      status = 0;
+      statusText = "";
+      responseText = "";
+      response = null;
+      responseType = "";
+      responseURL = "";
+      withCredentials = false;
+      timeout = 0;
+      upload = new EventTarget;
+      onreadystatechange = null;
+      onload = null;
+      onerror = null;
+      onloadend = null;
+      onabort = null;
+      onprogress = null;
+      ontimeout = null;
+      _method = "GET";
+      _url = "";
+      _reqHeaders = [];
+      _respHeaders = [];
+      _aborted = false;
+      open(method, url) {
+        this._method = method;
+        this._url = url;
+        this.readyState = 1;
+        this.onreadystatechange?.();
+      }
+      setRequestHeader(name, value) {
+        this._reqHeaders.push([name, value]);
+      }
+      getAllResponseHeaders() {
+        return this._respHeaders.map(([k, v]) => `${k}: ${v}`).join(`\r
+`);
+      }
+      getResponseHeader(name) {
+        const lc = name.toLowerCase();
+        const hit = this._respHeaders.find(([k]) => k.toLowerCase() === lc);
+        return hit ? hit[1] : null;
+      }
+      abort() {
+        this._aborted = true;
+        this.readyState = 0;
+      }
+      send(body) {
+        if (isExternalUrl2(this._url)) {
+          const real = new originalXHR;
+          real.open(this._method, this._url);
+          for (const [k, v] of this._reqHeaders)
+            real.setRequestHeader(k, v);
+          real.onload = () => {
+            this.status = real.status;
+            this.responseText = real.responseText;
+            this.response = real.response;
+            this.readyState = 4;
+            this.onreadystatechange?.();
+            this.onload?.();
+            this.onloadend?.();
+            this.dispatchEvent(new Event("load"));
+          };
+          real.onerror = () => {
+            this.onerror?.();
+            this.dispatchEvent(new Event("error"));
+          };
+          real.send(body);
+          return;
+        }
+        const relPath = normalizeToRelPath2(this._url);
+        httpReq(this._method, relPath, body ?? null, this._reqHeaders).then((r) => {
+          if (this._aborted)
+            return;
+          this.status = r.status;
+          this._respHeaders = r.headers ?? [];
+          this.responseText = new TextDecoder().decode(r.bytes);
+          if (this.responseType === "arraybuffer") {
+            this.response = r.bytes.buffer;
+          } else if (this.responseType === "blob") {
+            this.response = new Blob([r.bytes]);
+          } else if (this.responseType === "json") {
+            try {
+              this.response = JSON.parse(this.responseText);
+            } catch {
+              this.response = null;
+            }
+          } else {
+            this.response = this.responseText;
+          }
+          this.readyState = 4;
+          this.onreadystatechange?.();
+          this.onload?.();
+          this.onloadend?.();
+          this.dispatchEvent(new Event("load"));
+        }, () => {
+          if (this._aborted)
+            return;
+          this.onerror?.();
+          this.dispatchEvent(new Event("error"));
+        });
+      }
+    }
+
+    class TunnelEventSource extends EventTarget {
+      static CONNECTING = 0;
+      static OPEN = 1;
+      static CLOSED = 2;
+      readyState = 0;
+      url;
+      withCredentials = false;
+      onopen = null;
+      onmessage = null;
+      onerror = null;
+      constructor(url) {
+        super();
+        this.url = String(url);
+        (async () => {
+          try {
+            const relPath = normalizeToRelPath2(this.url);
+            const r = await httpReq("GET", relPath, null, [
+              ["accept", "text/event-stream"]
+            ]);
+            this.readyState = 1;
+            this.onopen?.(new Event("open"));
+            const text = new TextDecoder().decode(r.bytes);
+            for (const block of text.split(/\n\n/)) {
+              const data = block.split(`
+`).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join(`
+`);
+              if (data) {
+                const ev = new MessageEvent("message", { data });
+                this.onmessage?.(ev);
+                this.dispatchEvent(ev);
+              }
+            }
+            this.readyState = 2;
+          } catch {
+            this.onerror?.(new Event("error"));
+          }
+        })();
+      }
+      close() {
+        this.readyState = 2;
+      }
+    }
+    const SELF_HREF = (() => {
+      try {
+        return globalThis.location?.href ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    const SELF_BASE_DIR = computeSelfBaseDir(SELF_HREF);
+    const objectUrls = new Set;
+    const objectUrlScripts = new Map;
+    function isSelfOriginUrl2(u) {
+      return isSelfOriginUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function isExternalUrl2(u) {
+      return isExternalUrl(u, SELF_BASE_DIR, SELF_HREF, objectUrls);
+    }
+    function normalizeToRelPath2(u) {
+      return normalizeToRelPath(u, SELF_BASE_DIR);
+    }
+    const URL_ATTRS = new Set([
+      "src",
+      "srcset",
+      "href",
+      "poster",
+      "action",
+      "formaction",
+      "data",
+      "background",
+      "cite",
+      "longdesc",
+      "usemap",
+      "manifest"
+    ]);
+    const URL_STYLE_PROPS = new Set([
+      "background",
+      "backgroundImage",
+      "background-image",
+      "borderImage",
+      "border-image",
+      "borderImageSource",
+      "border-image-source",
+      "listStyle",
+      "list-style",
+      "listStyleImage",
+      "list-style-image",
+      "cursor",
+      "mask",
+      "maskImage",
+      "mask-image",
+      "webkitMask",
+      "-webkit-mask",
+      "webkitMaskImage",
+      "-webkit-mask-image",
+      "content",
+      "src"
+    ]);
+    const __BLOB_CACHE_MAX = 256;
+    const __BLOB_REVOKE_DELAY_MS = 30000;
+    const blobCache = new Map;
+    const blobStats = {
+      created: 0,
+      revoked: 0,
+      hits: 0,
+      misses: 0,
+      inFlightRevokes: 0
+    };
+    function __evictIfOverCap() {
+      while (blobCache.size > __BLOB_CACHE_MAX) {
+        const oldestKey = blobCache.keys().next().value;
+        if (oldestKey === undefined)
+          break;
+        const ent = blobCache.get(oldestKey);
+        blobCache.delete(oldestKey);
+        blobStats.inFlightRevokes++;
+        const t = setTimeout(() => {
+          ent.url.then((u) => {
+            if (typeof u === "string" && u.startsWith("blob:")) {
+              try {
+                URL.revokeObjectURL(u);
+                blobStats.revoked++;
+              } catch {}
+            }
+          }).catch(() => {}).finally(() => {
+            blobStats.inFlightRevokes--;
+          });
+        }, __BLOB_REVOKE_DELAY_MS);
+        ent.pendingRevoke = t;
+      }
+    }
+    function resolveToBlobUrl(rel) {
+      if (isExternalUrl2(rel))
+        return Promise.resolve(rel);
+      const hashIdx = rel.indexOf("#");
+      const pathPart = hashIdx >= 0 ? rel.slice(0, hashIdx) : rel;
+      const frag = hashIdx >= 0 ? rel.slice(hashIdx) : "";
+      const key = normalizeToRelPath2(pathPart);
+      let ent = blobCache.get(key);
+      if (ent) {
+        if (ent.pendingRevoke != null) {
+          clearTimeout(ent.pendingRevoke);
+          ent.pendingRevoke = undefined;
+          blobStats.inFlightRevokes--;
+        }
+        blobCache.delete(key);
+        blobCache.set(key, ent);
+        blobStats.hits++;
+      } else {
+        blobStats.misses++;
+        const url = httpReq("GET", blobRequestPath(key), null).then((r) => {
+          if (r.status < 200 || r.status >= 300) {
+            throw new Error(`Space resource returned HTTP ${r.status}`);
+          }
+          const ctHeader = r.headers.find(([k]) => k.toLowerCase() === "content-type");
+          const ct = ctHeader?.[1] ?? "application/octet-stream";
+          const blob = new Blob([r.bytes], { type: ct });
+          blobStats.created++;
+          return URL.createObjectURL(blob);
+        }).catch((error) => {
+          if (blobCache.get(key) === ent)
+            blobCache.delete(key);
+          throw error;
+        });
+        ent = { url };
+        blobCache.set(key, ent);
+        __evictIfOverCap();
+      }
+      return frag ? ent.url.then((b) => b + frag) : ent.url;
+    }
+    const HATCH_PIXEL_PREFIX = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HATCH_FRAG = "#hatch=";
+    function isHatchPlaceholder(url) {
+      return url.indexOf(HATCH_PIXEL_PREFIX + HATCH_FRAG) === 0;
+    }
+    function unwrapHatchPlaceholder(url) {
+      if (!isHatchPlaceholder(url))
+        return null;
+      return decodeURIComponent(url.slice((HATCH_PIXEL_PREFIX + HATCH_FRAG).length));
+    }
+    async function rewriteCssTextAsync(text) {
+      const re = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
+      const tasks = [];
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        tasks.push({ match: m[0], index: m.index, url: m[2].trim() });
+      }
+      if (tasks.length === 0)
+        return text;
+      const resolved = await Promise.all(tasks.map(async (t) => {
+        if (t.url.startsWith("blob:"))
+          return t.url;
+        const unwrapped = unwrapHatchPlaceholder(t.url);
+        if (unwrapped != null) {
+          try {
+            return await resolveToBlobUrl(unwrapped);
+          } catch {
+            return t.url;
+          }
+        }
+        if (isExternalUrl2(t.url))
+          return t.url;
+        try {
+          return await resolveToBlobUrl(t.url);
+        } catch {
+          return t.url;
+        }
+      }));
+      let out = "";
+      let last = 0;
+      tasks.forEach((t, i) => {
+        out += text.slice(last, t.index);
+        out += `url("${resolved[i]}")`;
+        last = t.index + t.match.length;
+      });
+      out += text.slice(last);
+      return out;
+    }
+    function rewriteCssText(text) {
+      return rewriteCssTextAsync(text);
+    }
+    const mediaSourceLoads = new WeakMap;
+    window.addEventListener("error", (event) => {
+      const source = event.target;
+      if (!event.isTrusted || !(source instanceof HTMLSourceElement) || !(source.parentElement instanceof HTMLMediaElement) || source.hasAttribute("src"))
+        return;
+      const state = mediaSourceLoads.get(source);
+      if (state === "pending" || state === undefined && source.hasAttribute("data-hatch-src")) {
+        event.stopImmediatePropagation();
+      }
+    }, true);
+    function isElement(el) {
+      if (el instanceof Element)
+        return true;
+      const ownerWindow = el?.ownerDocument?.defaultView;
+      return ownerWindow != null && el instanceof ownerWindow.Element;
+    }
+    function setAttr(el, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttribute(name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        if (name.toLowerCase() === "src" && el instanceof HTMLSourceElement) {
+          mediaSourceLoads.set(el, "settled");
+        }
+        try {
+          el.removeAttribute(name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.toLowerCase();
+      const tag = el.tagName?.toUpperCase();
+      if ((tag === "A" || tag === "BASE" || tag === "AREA") && lcName === "href") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (!URL_ATTRS.has(lcName) && lcName !== "style" && lcName !== "srcset") {
+        el.setAttribute(name, v);
+        return;
+      }
+      if (lcName === "srcset") {
+        const parts = v.split(",").map((s) => s.trim()).filter(Boolean);
+        Promise.all(parts.map(async (p) => {
+          const segs = p.split(/\s+/);
+          const url = segs[0];
+          const rest = segs.slice(1).join(" ");
+          if (isExternalUrl2(url))
+            return p;
+          const resolved = await resolveToBlobUrl(url);
+          return rest ? `${resolved} ${rest}` : resolved;
+        })).then((rebuilt) => {
+          try {
+            el.setAttribute("srcset", rebuilt.join(", "));
+          } catch {}
+        }, () => {
+          try {
+            el.dispatchEvent(new Event("error"));
+          } catch {}
+        });
+        return;
+      }
+      if (URL_ATTRS.has(lcName)) {
+        const isMediaSource = tag === "SOURCE" && lcName === "src";
+        if (isExternalUrl2(v)) {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          el.setAttribute(name, v);
+          return;
+        }
+        if (isMediaSource)
+          mediaSourceLoads.set(el, "pending");
+        if (tag === "IMG" || tag === "VIDEO" && lcName === "poster") {
+          el.setAttribute(name, TRANSPARENT_PIXEL);
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          try {
+            el.setAttribute(name, blobUrl);
+            if (isMediaSource) {
+              const media = el.parentElement;
+              if (media instanceof HTMLMediaElement && media.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+                const nextSibling = el.nextSibling;
+                el.remove();
+                media.insertBefore(el, nextSibling);
+              }
+            }
+          } catch {}
+        }, () => {
+          if (isMediaSource)
+            mediaSourceLoads.set(el, "settled");
+          if (isMediaSource || tag === "IMG") {
+            el.dispatchEvent(new Event("error"));
+          }
+        });
+        return;
+      }
+      if (lcName === "style") {
+        setStyleAttr(el, v);
+        return;
+      }
+      el.setAttribute(name, v);
+    }
+    function setAttrNS(el, ns, name, value, ...rest) {
+      if (!isElement(el)) {
+        return el.setAttributeNS(ns, name, value, ...rest);
+      }
+      name = String(name);
+      if (value == null) {
+        try {
+          el.removeAttributeNS(ns ?? null, name);
+        } catch {}
+        return;
+      }
+      const v = String(value);
+      const lcName = name.split(":").pop().toLowerCase();
+      if (lcName === "href" && URL_ATTRS.has("href")) {
+        if (isExternalUrl2(v)) {
+          el.setAttributeNS(ns ?? null, name, v);
+          return;
+        }
+        resolveToBlobUrl(v).then((blobUrl) => {
+          try {
+            el.setAttributeNS(ns ?? null, name, blobUrl);
+          } catch {}
+        }, () => {});
+        return;
+      }
+      try {
+        el.setAttributeNS(ns ?? null, name, v);
+      } catch {}
+    }
+    function setUrlProp(el, name, value) {
+      if (isElement(el)) {
+        setAttr(el, name.toLowerCase(), value);
+      } else {
+        el[name] = value;
+      }
+      return value;
+    }
+    const TRANSPARENT_PIXEL = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+    const HTML_TAG_ATTRS = {
+      img: ["src", "srcset", "poster"],
+      image: ["href"],
+      video: ["src", "poster"],
+      audio: ["src"],
+      source: ["src", "srcset"],
+      script: ["src"],
+      link: ["href"],
+      iframe: ["src"],
+      embed: ["src"],
+      object: ["data"],
+      track: ["src"],
+      input: ["src"],
+      form: ["action"],
+      button: ["formaction"],
+      use: ["href"]
+    };
+    function rewriteHtmlString(html) {
+      return html.replace(/<([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g, (m, tag, attrs) => {
+        const lc = String(tag).toLowerCase();
+        const candidates = HTML_TAG_ATTRS[lc];
+        if (!candidates)
+          return m;
+        let out = attrs;
+        for (const a of candidates) {
+          const re = new RegExp(`\\b${a}\\s*=\\s*("([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
+          const matched = out.match(re);
+          if (!matched)
+            continue;
+          const value = matched[2] ?? matched[3] ?? matched[4] ?? "";
+          if (isExternalUrl2(value))
+            continue;
+          out = out.replace(re, `data-hatch-${a}="${value.replace(/"/g, "&quot;")}"`);
+        }
+        const styleRe = /\bstyle\s*=\s*("([^"]*)"|'([^']*)')/i;
+        const sm = out.match(styleRe);
+        if (sm) {
+          const value = sm[2] ?? sm[3] ?? "";
+          if (value.includes("url(")) {
+            out = out.replace(styleRe, `data-hatch-style="${value.replace(/"/g, "&quot;")}"`);
+          }
+        }
+        return `<${tag}${out}>`;
+      });
+    }
+    const HTML_URL_ATTRS_BY_TAG = {
+      IMG: ["src", "srcset", "poster"],
+      IMAGE: ["href"],
+      VIDEO: ["src", "poster"],
+      AUDIO: ["src"],
+      SOURCE: ["src", "srcset"],
+      SCRIPT: ["src"],
+      LINK: ["href"],
+      IFRAME: ["src"],
+      EMBED: ["src"],
+      OBJECT: ["data"],
+      TRACK: ["src"],
+      INPUT: ["src"],
+      FORM: ["action"],
+      BUTTON: ["formaction"],
+      USE: ["href", "xlink:href"]
+    };
+    function rewriteSubtreeForTunnel(root) {
+      if (!root)
+        return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      let n = walker.currentNode;
+      if (root.nodeType === 1)
+        processOne(root);
+      while (n = walker.nextNode()) {
+        processOne(n);
+      }
+    }
+    function processOne(el) {
+      const tag = (el.tagName ?? "").toUpperCase();
+      const attrs = HTML_URL_ATTRS_BY_TAG[tag];
+      if (attrs) {
+        for (const a of attrs) {
+          const v = el.getAttribute(a);
+          if (v == null)
+            continue;
+          if (isExternalUrl2(v))
+            continue;
+          el.setAttribute("data-hatch-" + a, v);
+          el.removeAttribute(a);
+        }
+      }
+      const style = el.getAttribute("style");
+      if (style && style.includes("url(")) {
+        el.setAttribute("data-hatch-style", style);
+        el.removeAttribute("style");
+      }
+    }
+    function parseAndCleanHtml(html) {
+      const tpl = document.createElement("template");
+      tpl.innerHTML = html;
+      rewriteSubtreeForTunnel(tpl.content);
+      return tpl.content;
+    }
+    function setInnerHTML(el, html, which = "innerHTML") {
+      const s = html == null ? "" : String(html);
+      if (which === "innerHTML" && typeof el.tagName === "string" && el.tagName.toUpperCase() === "TEMPLATE") {
+        try {
+          el.innerHTML = s;
+        } catch {}
+        return;
+      }
+      if (which === "outerHTML") {
+        const frag = parseAndCleanHtml(s);
+        const wrap = document.createElement("div");
+        wrap.appendChild(frag);
+        try {
+          el.outerHTML = wrap.innerHTML;
+        } catch {}
+        queueMicrotask(() => processDataHatchAttrs(document.body));
+        return;
+      }
+      const frag = parseAndCleanHtml(s);
+      try {
+        while (el.firstChild)
+          el.removeChild(el.firstChild);
+        el.appendChild(frag);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(el));
+    }
+    function insertAdjacentHTMLT(el, position, html) {
+      const s = html == null ? "" : String(html);
+      const frag = parseAndCleanHtml(s);
+      const wrap = document.createElement("template");
+      wrap.content.appendChild(frag);
+      try {
+        el.insertAdjacentHTML(position, wrap.innerHTML);
+      } catch {}
+      queueMicrotask(() => processDataHatchAttrs(document.body));
+    }
+    function processDataHatchAttrs(root) {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset], [data-hatch-poster], [data-hatch-action], [data-hatch-data], [data-hatch-style]";
+      root.querySelectorAll(SELECTORS).forEach((el) => {
+        const attrs = el.getAttributeNames();
+        for (const a of attrs) {
+          if (!a.startsWith("data-hatch-"))
+            continue;
+          const real = a.slice("data-hatch-".length);
+          const value = el.getAttribute(a) ?? "";
+          el.removeAttribute(a);
+          if (real === "style")
+            setStyleAttr(el, value);
+          else
+            setAttr(el, real, value);
+        }
+      });
+    }
+    const styleProxyCache = new WeakMap;
+    function getStyle(el) {
+      if (el == null)
+        return el;
+      let real;
+      try {
+        real = el.style;
+      } catch {
+        return;
+      }
+      if (real == null || typeof real !== "object" && typeof real !== "function") {
+        return real;
+      }
+      let proxy = styleProxyCache.get(real);
+      if (proxy)
+        return proxy;
+      proxy = new Proxy(real, {
+        get(target, prop, _receiver) {
+          const v = Reflect.get(target, prop, target);
+          if (typeof v === "function")
+            return v.bind(target);
+          return v;
+        },
+        set(target, prop, value) {
+          if (typeof prop === "string") {
+            setStyle(el, prop, value);
+            return true;
+          }
+          return Reflect.set(target, prop, value, target);
+        }
+      });
+      styleProxyCache.set(real, proxy);
+      return proxy;
+    }
+    function setStyle(el, propName, value) {
+      const v = value == null ? "" : String(value);
+      if (propName.startsWith("--")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style.setProperty(propName, rewritten);
+          } catch {}
+        });
+        return;
+      }
+      if (URL_STYLE_PROPS.has(propName) && v.includes("url(")) {
+        rewriteCssText(v).then((rewritten) => {
+          try {
+            el.style[propName] = rewritten;
+          } catch {}
+        });
+        return;
+      }
+      try {
+        el.style[propName] = v;
+      } catch {}
+    }
+    function setStyleAttr(el, attrValue) {
+      if (!attrValue.includes("url(")) {
+        el.setAttribute("style", attrValue);
+        return;
+      }
+      rewriteCssText(attrValue).then((rewritten) => {
+        try {
+          el.setAttribute("style", rewritten);
+        } catch {}
+      });
+    }
+    function setStyleText(styleEl, text) {
+      if (!(styleEl instanceof HTMLStyleElement)) {
+        try {
+          styleEl.textContent = text;
+        } catch {}
+        return;
+      }
+      if (!text.includes("url(")) {
+        styleEl.textContent = text;
+        return;
+      }
+      rewriteCssText(text).then((rewritten) => {
+        try {
+          styleEl.textContent = rewritten;
+        } catch {}
+      });
+    }
+    function tunnelImage(_w, _h) {
+      const img = new originalImage;
+      const desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+      if (desc?.set) {
+        const origSet = desc.set;
+        const origGet = desc.get;
+        Object.defineProperty(img, "src", {
+          configurable: true,
+          get() {
+            return origGet.call(img);
+          },
+          set(v) {
+            if (v == null)
+              return origSet.call(img, "");
+            const s = String(v);
+            if (isExternalUrl2(s))
+              return origSet.call(img, s);
+            resolveToBlobUrl(s).then((b) => origSet.call(img, b), () => origSet.call(img, s));
+          }
+        });
+      }
+      return img;
+    }
+    function tunnelSendBeacon(url, data) {
+      tunnelFetch(url, { method: "POST", body: data, keepalive: true }).catch(() => {});
+      return true;
+    }
+    function tunnelWorker(url, options) {
+      const own = ownObjectUrl(url, objectUrls);
+      if (own === null || typeof originalWorker !== "function") {
+        throw new Error("[__tunnel] new Worker() is not supported in Muse Spaces.");
+      }
+      const script = objectUrlScripts.get(own);
+      return new originalWorker(script === undefined ? own : originalCreateObjectURL(workerScriptBlob(script)), options);
+    }
+    function tunnelImport(spec) {
+      throw new Error("[__tunnel] dynamic import() of '" + String(spec) + "' is not supported in Muse Spaces.");
+    }
+    function installCssObserver() {
+      try {
+        const proto = window.CSSStyleSheet?.prototype;
+        if (proto) {
+          const origInsertRule = proto.insertRule;
+          proto.insertRule = function(rule, index) {
+            if (typeof rule === "string" && rule.includes("url(")) {
+              const idx = origInsertRule.call(this, rule, index);
+              rewriteCssText(rule).then((rewritten) => {
+                if (rewritten !== rule) {
+                  try {
+                    this.deleteRule(idx);
+                    origInsertRule.call(this, rewritten, idx);
+                  } catch {}
+                }
+              });
+              return idx;
+            }
+            return origInsertRule.call(this, rule, index);
+          };
+          const origReplace = proto.replace;
+          if (origReplace) {
+            proto.replace = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                return rewriteCssText(text).then((rewritten) => origReplace.call(this, rewritten));
+              }
+              return origReplace.call(this, text);
+            };
+          }
+          const origReplaceSync = proto.replaceSync;
+          if (origReplaceSync) {
+            proto.replaceSync = function(text) {
+              if (typeof text === "string" && text.includes("url(")) {
+                const ret = origReplaceSync.call(this, text);
+                rewriteCssText(text).then((rewritten) => {
+                  try {
+                    origReplaceSync.call(this, rewritten);
+                  } catch {}
+                });
+                return ret;
+              }
+              return origReplaceSync.call(this, text);
+            };
+          }
+        }
+      } catch (e) {}
+      function sweepSheet(sheet) {
+        try {
+          const rules = sheet.cssRules;
+          for (let i = 0;i < rules.length; i++) {
+            const rule = rules[i];
+            const txt = rule.cssText;
+            if (txt && (txt.includes(HATCH_FRAG) || txt.includes("url(") && !/url\(\s*["']?(blob:|https?:|data:image\/gif;base64,R0)/.test(txt))) {
+              rewriteCssText(txt).then((rewritten) => {
+                if (rewritten !== txt) {
+                  try {
+                    sheet.deleteRule(i);
+                    sheet.insertRule(rewritten, i);
+                  } catch {}
+                }
+              });
+            }
+          }
+        } catch {}
+      }
+      function sweepAll() {
+        for (const sheet of Array.from(document.styleSheets)) {
+          sweepSheet(sheet);
+        }
+      }
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          for (const node of Array.from(m.addedNodes)) {
+            if (node instanceof HTMLStyleElement) {
+              const txt = node.textContent ?? "";
+              if (txt.includes("url(")) {
+                rewriteCssText(txt).then((rewritten) => {
+                  if (rewritten !== txt) {
+                    try {
+                      node.textContent = rewritten;
+                    } catch {}
+                  }
+                });
+              }
+            } else if (node instanceof HTMLLinkElement && node.rel === "stylesheet") {
+              node.addEventListener("load", () => sweepSheet(node.sheet), { once: true });
+            }
+          }
+        }
+      });
+      mo.observe(document, { subtree: true, childList: true });
+      Promise.resolve().then(sweepAll);
+      setTimeout(sweepAll, 0);
+      setTimeout(sweepAll, 50);
+      setTimeout(sweepAll, 250);
+    }
+    function rewriteAuthoredHtml() {
+      const SELECTORS = "[data-hatch-src], [data-hatch-href], [data-hatch-srcset]";
+      document.querySelectorAll(SELECTORS).forEach((el) => {
+        const src = el.getAttribute("data-hatch-src");
+        const href = el.getAttribute("data-hatch-href");
+        const srcset = el.getAttribute("data-hatch-srcset");
+        if (src)
+          setAttr(el, "src", src);
+        if (href)
+          setAttr(el, "href", href);
+        if (srcset)
+          setAttr(el, "srcset", srcset);
+      });
+    }
+    let historyUrlWarned = false;
+    function warnHistoryUrlDropped(method, url) {
+      if (url === undefined || url === null)
+        return;
+      if (historyUrlWarned)
+        return;
+      historyUrlWarned = true;
+      try {
+        console.warn("[__tunnel] history." + method + "() was called with a URL; the URL was ignored. A Muse web artifact " + "renders in an opaque origin with no navigable URL of its own, so " + "the browser rejects any URL change. State kept in the URL will not " + "persist or survive a reload — keep it in component state, or in " + "the artifact's database through a server action.");
+      } catch {}
+    }
+    const originalFetch = globalThis.fetch?.bind(globalThis) ?? (() => {
+      throw new Error("no native fetch");
+    });
+    const originalXHR = globalThis.XMLHttpRequest;
+    const originalWorker = globalThis.Worker;
+    const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+    const originalImage = globalThis.Image;
+    const tunnel = {
+      fetch: tunnelFetch,
+      XHR: TunnelXHR,
+      WebSocket: TunnelWebSocket,
+      EventSource: TunnelEventSource,
+      Image: tunnelImage,
+      Worker: tunnelWorker,
+      import: tunnelImport,
+      sendBeacon: tunnelSendBeacon,
+      setAttr,
+      setAttrNS,
+      setUrlProp,
+      setStyle,
+      getStyle,
+      setStyleAttr,
+      setStyleText,
+      setInnerHTML,
+      insertAdjacentHTML: insertAdjacentHTMLT,
+      rewriteCssText,
+      resolveToBlobUrl,
+      processDataHatchAttrs,
+      rewriteHtmlString,
+      _resolveUrlString: (v) => v,
+      _resolveCssValue: (v) => v,
+      _resolveCssText: (v) => v,
+      _resolveStyleProp: (v) => v,
+      _importMeta: {
+        get url() {
+          return importMetaUrl(SELF_HREF, SELF_BASE_DIR);
+        }
+      },
+      _state: {
+        get port() {
+          return port;
+        },
+        get inFlight() {
+          return pending.size;
+        },
+        get blobCacheSize() {
+          return blobCache.size;
+        },
+        get blobStats() {
+          return { ...blobStats };
+        }
+      }
+    };
+    globalThis.__tunnel = tunnel;
+    window.__tunnel = tunnel;
+    try {
+      globalThis.fetch = tunnelFetch;
+      window.fetch = tunnelFetch;
+      globalThis.XMLHttpRequest = TunnelXHR;
+      window.XMLHttpRequest = TunnelXHR;
+      globalThis.WebSocket = TunnelWebSocket;
+      window.WebSocket = TunnelWebSocket;
+      globalThis.EventSource = TunnelEventSource;
+      window.EventSource = TunnelEventSource;
+      const nav = globalThis.navigator;
+      if (nav && typeof nav.sendBeacon === "function") {
+        nav.sendBeacon = (url, data) => tunnelSendBeacon(url, data);
+      }
+      const NativeURL = globalThis.URL;
+      const TunnelURL = function(url, base) {
+        return resolveTunnelUrl(url, base, SELF_HREF, NativeURL);
+      };
+      TunnelURL.prototype = NativeURL.prototype;
+      for (const k of Object.getOwnPropertyNames(NativeURL)) {
+        if (k === "prototype" || k === "length" || k === "name")
+          continue;
+        try {
+          TunnelURL[k] = NativeURL[k];
+        } catch {}
+      }
+      globalThis.URL = TunnelURL;
+      window.URL = TunnelURL;
+    } catch {}
+    try {
+      const hist = globalThis.history;
+      if (hist && typeof hist.pushState === "function" && typeof hist.replaceState === "function") {
+        const nativePushState = hist.pushState.bind(hist);
+        const nativeReplaceState = hist.replaceState.bind(hist);
+        hist.pushState = function(state, title, url) {
+          warnHistoryUrlDropped("pushState", url);
+          return nativePushState(state, title ?? "");
+        };
+        hist.replaceState = function(state, title, url) {
+          warnHistoryUrlDropped("replaceState", url);
+          return nativeReplaceState(state, title ?? "");
+        };
+      }
+    } catch {}
+    try {
+      const nativeCreateObjectURL = URL.createObjectURL.bind(URL);
+      const nativeRevokeObjectURL = URL.revokeObjectURL.bind(URL);
+      URL.createObjectURL = function(obj) {
+        const created = nativeCreateObjectURL(obj);
+        try {
+          objectUrls.add(created);
+          if (isWorkerScriptBlob(obj))
+            objectUrlScripts.set(created, obj);
+        } catch {}
+        return created;
+      };
+      URL.revokeObjectURL = function(objectUrl) {
+        try {
+          objectUrls.delete(objectUrl);
+          objectUrlScripts.delete(objectUrl);
+        } catch {}
+        nativeRevokeObjectURL(objectUrl);
+      };
+    } catch {}
+    const announceEpoch = Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    let announceTimer = null;
+    function announce() {
+      try {
+        window.parent.postMessage({ type: "bundle:ready", epoch: announceEpoch }, "*");
+      } catch {}
+    }
+    function startAnnouncing() {
+      announce();
+      announceTimer = setInterval(() => {
+        if (port != null) {
+          if (announceTimer != null)
+            clearInterval(announceTimer);
+          announceTimer = null;
+          return;
+        }
+        announce();
+      }, 120);
+    }
+    function onParentMessage(ev) {
+      const data = ev.data;
+      if (!data || typeof data !== "object")
+        return;
+      if (data.type === "bundle:init-port" && ev.ports && ev.ports[0]) {
+        if (port != null)
+          return;
+        if (announceTimer != null) {
+          clearInterval(announceTimer);
+          announceTimer = null;
+        }
+        port = ev.ports[0];
+        port.onmessage = (pe) => {
+          const msg = pe.data;
+          if (!msg || typeof msg !== "object")
+            return;
+          if (msg.type === "http.res") {
+            const ent = pending.get(msg.id);
+            if (ent) {
+              pending.delete(msg.id);
+              ent.resolve(msg);
+            }
+          } else if (msg.type === "ws.opened" || msg.type === "ws.message" || msg.type === "ws.closed" || msg.type === "ws.error") {
+            openWs.get(msg.id)?._handle(msg);
+          }
+        };
+        port.start?.();
+        portReadyResolve?.(port);
+        installCssObserver();
+        rewriteAuthoredHtml();
+        try {
+          window.parent.postMessage({ type: "bundle:port-attached" }, "*");
+        } catch {}
+      }
+    }
+    window.addEventListener("message", onParentMessage);
+    installDownloadLinks(tunnelFetch, isExternalUrl2, __BLOB_REVOKE_DELAY_MS);
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      startAnnouncing();
+    } else {
+      document.addEventListener("DOMContentLoaded", startAnnouncing);
+    }
+  })();
+})();
+
+;
+(function () {
+  "use strict";
+
+  var $ = function (id) {
+    return document.getElementById(id);
+  };
+  var money = function (n) {
+    return "$" + n.toFixed(2);
+  };
+  var esc = function (s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c];
+    });
+  };
+  var OCCASIONS = [{
+    label: "Family",
+    value: "My Family",
+    img: "assets/family.jpg"
+  }, {
+    label: "Marriage",
+    value: "My Marriage",
+    img: "assets/marriage.jpg"
+  }, {
+    label: "First Born",
+    value: "My First Born",
+    img: "assets/firstborn.jpg"
+  }, {
+    label: "Graduation",
+    value: "My Graduation",
+    img: "assets/graduation.jpg"
+  }, {
+    label: "Anniversary",
+    value: "My Anniversary",
+    img: "assets/anniversary.jpg"
+  }, {
+    label: "Pet",
+    value: "My Pet",
+    img: "assets/pets.jpg"
+  }, {
+    label: "Holiday",
+    value: "My Holiday",
+    img: "assets/holiday.jpg"
+  }, {
+    label: "Old Photos",
+    value: "My Old Photos",
+    img: "assets/oldmem.jpg"
+  }, {
+    label: "Friends",
+    value: "My Best Friends",
+    img: "assets/friends.jpg"
+  }, {
+    label: "Timeline",
+    value: "My Timeline",
+    img: "assets/retirement.jpg"
+  }, {
+    label: "Child's Drawing",
+    value: "My Child's Drawing",
+    img: "assets/prod-drawing.webp"
+  }];
+  var PRODUCTS = [{
+    id: "figure-single",
+    name: "Mini Figure · 60mm",
+    desc: "One person or pet",
+    price: 39.90
+  }, {
+    id: "figure-group",
+    name: "Mini Figure · 80mm",
+    desc: "Couple / group",
+    price: 49.90
+  }, {
+    id: "magnet-noframe",
+    name: "Photo Magnet · No frame",
+    desc: "Die-cut magnet",
+    price: 24.90
+  }, {
+    id: "magnet-framed",
+    name: "Photo Magnet · With frame",
+    desc: "Framed magnet",
+    price: 29.90
+  }, {
+    id: "drawing-60",
+    name: "Drawing to 3D · 60mm",
+    desc: "Child's drawing / sketch",
+    price: 29.90
+  }, {
+    id: "drawing-80",
+    name: "Drawing to 3D · 80mm",
+    desc: "Bigger, more detail",
+    price: 39.90
+  }, {
+    id: "keychain",
+    name: "Mini Keychain · 40mm",
+    desc: "Bag or keys",
+    price: 19.90,
+    wide: true
+  }];
+  var MAGNET_SAMPLE = "assets/prod-magnet-diecut.webp";
+  var DRAWING_SAMPLE = "assets/prod-drawing.webp";
+  var MIN_LONG = 1600,
+    MIN_SHORT = 900,
+    MAX_BYTES = 25 * 1024 * 1024;
+  var state = {
+    photo: "assets/family.jpg",
+    photoLabel: "Sample photo — My Family",
+    product: PRODUCTS[0],
+    qty: 1,
+    frameColour: "Warm white",
+    photoIsSample: true,
+    photoFile: null,
+    photoFileName: "",
+    photoType: "",
+    photoSize: 0,
+    photoWidth: 0,
+    photoHeight: 0,
+    photoResOk: false
+  };
+  var orderFiles = {};
+  var currentOrderNumber = "";
+  __tunnel.setInnerHTML($("occasionsRow"), OCCASIONS.map(function (o, i) {
+    return '<button type="button" class="occ" data-occ="' + i + '" aria-label="Create my moment: ' + o.value + '">' + '<img src="' + o.img + '" alt="" loading="lazy">' + o.label + '</button>';
+  }).join(""), "innerHTML");
+  __tunnel.setInnerHTML($("productPicks"), PRODUCTS.map(function (p) {
+    return '<button type="button" class="pick' + (p.wide ? " wide" : "") + (p.id === state.product.id ? " sel" : "") + '" data-pick="' + p.id + '">' + '<b>' + p.name + '</b><span>' + p.desc + '</span> · <span class="pp">' + money(p.price) + '</span></button>';
+  }).join(""), "innerHTML");
+  function total() {
+    return state.product.price * state.qty;
+  }
+  function isMagnet() {
+    return state.product.id.indexOf("magnet-") === 0;
+  }
+  function isDrawing() {
+    return state.product.id.indexOf("drawing-") === 0;
+  }
+  function isFramed() {
+    return state.product.id === "magnet-framed";
+  }
+  function refreshTotal() {
+    $("total1").textContent = money(total());
+  }
+  function applyFrame(el) {
+    el.classList.toggle("framed", isFramed());
+    el.classList.toggle("wood", isFramed() && state.frameColour === "Wood");
+    el.classList.toggle("terracotta", isFramed() && state.frameColour === "Terracotta");
+  }
+  function resolutionText() {
+    if (state.photoIsSample || !state.photoWidth) return "";
+    var dims = state.photoWidth + " × " + state.photoHeight + "px";
+    return state.photoResOk ? "✓ " + dims + " — meets the minimum resolution" : "✕ " + dims + " — too small. Minimum " + MIN_LONG + " × " + MIN_SHORT + "px; please upload the original photo";
+  }
+  function refreshPhotoPreview() {
+    var showSample = (isMagnet() || isDrawing()) && state.photoIsSample;
+    var src = showSample ? isDrawing() ? DRAWING_SAMPLE : MAGNET_SAMPLE : state.photo;
+    var label = showSample ? isDrawing() ? "Sample drawing to 3D — crayon rocket, printed as a standee" : "Sample magnet — die-cut relief, made like this from my photo" : state.photoLabel;
+    ["photoPreview", "productPreview", "submissionPreview"].forEach(function (id) {
+      var img = $(id);
+      if (!img) return;
+      __tunnel.setUrlProp(img, "src", src);
+      img.classList.toggle("magnet-sample", showSample);
+      img.classList.toggle("magnet-user", isMagnet() && !state.photoIsSample && !isFramed());
+      applyFrame(img);
+    });
+    $("photoName").textContent = label;
+    $("productPhotoName").textContent = label;
+    $("submissionPhotoName").textContent = label;
+    ["resStatus", "resStatus2", "resStatus3"].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.textContent = resolutionText();
+      el.classList.toggle("ok", state.photoResOk && !state.photoIsSample);
+      el.classList.toggle("bad", !state.photoResOk && !state.photoIsSample && !!state.photoWidth);
+    });
+  }
+  function selectProduct(id) {
+    var p = PRODUCTS.filter(function (x) {
+      return x.id === id;
+    })[0];
+    if (!p) return;
+    state.product = p;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function (el) {
+      el.classList.toggle("sel", el.getAttribute("data-pick") === id);
+    });
+    $("frameColours").hidden = !isFramed();
+    refreshPhotoPreview();
+    refreshTotal();
+  }
+  function setPhoto(src, label, isSample) {
+    state.photo = src;
+    state.photoLabel = label;
+    state.photoIsSample = isSample !== false;
+    if (state.photoIsSample) {
+      state.photoFile = null;
+      state.photoFileName = "";
+      state.photoType = "";
+      state.photoSize = 0;
+      state.photoWidth = 0;
+      state.photoHeight = 0;
+      state.photoResOk = false;
+    }
+    if (!state.photoIsSample) $("photoHint").textContent = "";
+    refreshPhotoPreview();
+  }
+  var PAGES = {
+    home: {
+      hash: "home",
+      title: "My Mini Moment — Not a statue. A smile, made mini."
+    },
+    shop: {
+      hash: "shop",
+      title: "Shop — My Mini Moment"
+    },
+    about: {
+      hash: "about",
+      title: "Our story — My Mini Moment"
+    },
+    how: {
+      hash: "how",
+      title: "How it works — My Mini Moment"
+    },
+    create: {
+      hash: "create",
+      title: "Step 1 · Upload photo — My Mini Moment"
+    },
+    choose: {
+      hash: "choose-product",
+      title: "Step 2 · Choose product — My Mini Moment"
+    },
+    details: {
+      hash: "my-details",
+      title: "Step 3 · Contact details — My Mini Moment"
+    },
+    delivery: {
+      hash: "delivery-address",
+      title: "Step 4 · Delivery address — My Mini Moment"
+    },
+    checklist: {
+      hash: "checklist",
+      title: "Step 5 · Checklist & T&C — My Mini Moment"
+    },
+    submission: {
+      hash: "order-submission",
+      title: "Step 6 · Order submission — My Mini Moment"
+    },
+    submitted: {
+      hash: "order-submitted",
+      title: "Order submitted — My Mini Moment"
+    },
+    faq: {
+      hash: "faq",
+      title: "FAQ — My Mini Moment"
+    },
+    contact: {
+      hash: "contact",
+      title: "Contact — My Mini Moment"
+    }
+  };
+  var HASH_TO_PAGE = {
+    home: "home",
+    occasions: "home",
+    story: "home",
+    shop: "shop",
+    products: "shop",
+    about: "about",
+    how: "how",
+    services: "how",
+    create: "create",
+    upload: "create",
+    "choose-product": "choose",
+    choose: "choose",
+    "my-details": "details",
+    details: "details",
+    "contact-details": "details",
+    "delivery-address": "delivery",
+    delivery: "delivery",
+    checklist: "checklist",
+    "order-submission": "submission",
+    submission: "submission",
+    "order-submitted": "submitted",
+    submitted: "submitted",
+    faq: "faq",
+    contact: "contact"
+  };
+  var currentPage = "home";
+  function showPage(name) {
+    if (!PAGES[name]) name = "home";
+    currentPage = name;
+    Array.prototype.forEach.call(document.querySelectorAll(".page"), function (el) {
+      el.classList.toggle("on", el.getAttribute("data-page") === name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".navlinks a"), function (a) {
+      var target = HASH_TO_PAGE[(a.getAttribute("href") || "").replace("#", "")];
+      a.classList.toggle("on", target === name);
+      if (target === name) __tunnel.setAttr(a, "aria-current", "page");else a.removeAttribute("aria-current");
+    });
+    document.title = PAGES[name].title;
+    $("stickyCreate").classList.toggle("hide", ["create", "choose", "details", "delivery", "checklist", "submission", "submitted"].indexOf(name) >= 0);
+    if (["details", "delivery", "checklist", "submission"].indexOf(name) >= 0) renderSummaries();
+    window.scrollTo(0, 0);
+  }
+  function navigate(name) {
+    var hash = "#" + PAGES[name].hash;
+    if (location.hash === hash) showPage(name);else location.hash = hash;
+  }
+  function routeFromHash() {
+    var key = location.hash.replace("#", "");
+    if (!key) return false;
+    showPage(HASH_TO_PAGE[key] || "home");
+    if (key === "occasions") $("occasions").scrollIntoView();
+    return true;
+  }
+  window.addEventListener("hashchange", routeFromHash);
+  function goCreate() {
+    showStep(1);
+  }
+  var STEP_PAGES = {
+    1: "create",
+    2: "choose",
+    3: "details",
+    4: "delivery",
+    5: "checklist",
+    6: "submission",
+    7: "submitted"
+  };
+  function showStep(n) {
+    [1, 2, 3, 4, 5, 6, 7].forEach(function (i) {
+      $("pane" + i).classList.toggle("on", i === n);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".flowbar"), function (bar) {
+      Array.prototype.forEach.call(bar.children, function (el, i) {
+        el.classList.toggle("on", i === n - 1 && n !== 7);
+        el.classList.toggle("done", i < n - 1 || n === 7);
+      });
+    });
+    navigate(STEP_PAGES[n]);
+  }
+  function surnameKey() {
+    return $("dSurname").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z]/g, "");
+  }
+  function orderNumber() {
+    var digits = $("dPhone").value.replace(/\D/g, "");
+    var key = surnameKey();
+    return key && digits.length >= 4 ? key + digits.slice(-4) : "";
+  }
+  function summaryHTML() {
+    var brief = $("brief").value.trim();
+    var rows = [["My order number", orderNumber() || "Surname + last 4 mobile digits"], ["My photo", state.photoIsSample ? "Not uploaded yet" : esc(state.photoFileName || "Uploaded") + (state.photoWidth ? " · " + state.photoWidth + " × " + state.photoHeight + "px" : "")], ["My mini", state.product.name], ["My occasion", $("occasion").value], ["How many", state.qty]];
+    if (isFramed()) rows.splice(3, 0, ["My frame", state.frameColour]);
+    if (brief) rows.push(["My brief", "“" + esc(brief) + "”"]);
+    var name = $("dName").value.trim(),
+      email = $("dEmail").value.trim(),
+      phone = $("dPhone").value.trim();
+    if (name || email || phone) rows.push(["My contact", [name, email, phone].filter(Boolean).map(esc).join(" · ")]);
+    var addr = $("dAddr").value.trim(),
+      postal = $("dPostal").value.trim();
+    if (addr || postal) rows.push(["My delivery", esc([addr, postal].filter(Boolean).join(" · "))]);
+    return rows.map(function (r) {
+      return "<div><span>" + r[0] + "</span><span>" + r[1] + "</span></div>";
+    }).join("") + '<div class="grand"><span>Estimated total</span><span>' + money(total()) + "</span></div>";
+  }
+  function renderSummaries() {
+    ["summary3", "summary4", "summary5", "summary6"].forEach(function (id) {
+      if ($(id)) __tunnel.setInnerHTML($(id), summaryHTML(), "innerHTML");
+    });
+  }
+  function boxes(cls) {
+    return Array.prototype.slice.call(document.querySelectorAll("." + cls));
+  }
+  function requireChecks(cls, hintId) {
+    var missing = boxes(cls).filter(function (b) {
+      return !b.checked;
+    });
+    if (!missing.length) {
+      $(hintId).textContent = "";
+      return true;
+    }
+    $(hintId).textContent = "Please tick to confirm the checklist and accept the T&C first";
+    missing[0].focus();
+    missing[0].scrollIntoView({
+      block: "center",
+      behavior: "smooth"
+    });
+    return false;
+  }
+  function resetChecks(cls) {
+    boxes(cls).forEach(function (b) {
+      b.checked = false;
+    });
+  }
+  [["s5check", "tcHint"]].forEach(function (g) {
+    boxes(g[0]).forEach(function (box) {
+      box.addEventListener("change", function () {
+        if (boxes(g[0]).every(function (b) {
+          return b.checked;
+        })) $(g[1]).textContent = "";
+      });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (link) {
+      var target = HASH_TO_PAGE[link.getAttribute("href").slice(1)];
+      if (target) {
+        e.preventDefault();
+        navigate(target);
+        return;
+      }
+    }
+    var occ = e.target.closest("[data-occ]");
+    if (occ) {
+      var o = OCCASIONS[+occ.getAttribute("data-occ")];
+      if (document.documentElement.getAttribute("data-exported")) {
+        __tunnel.setUrlProp(location, "href", "create.html?occasion=" + encodeURIComponent(o.value));
+        return;
+      }
+      $("occasion").value = o.value;
+      if (o.value === "My Child's Drawing") selectProduct("drawing-60");
+      setPhoto(o.img, "Sample photo — " + o.value);
+      goCreate();
+      return;
+    }
+    var prod = e.target.closest("[data-product]");
+    if (prod) {
+      if (document.documentElement.getAttribute("data-exported")) {
+        __tunnel.setUrlProp(location, "href", "create.html?product=" + encodeURIComponent(prod.getAttribute("data-product")));
+        return;
+      }
+      selectProduct(prod.getAttribute("data-product"));
+      goCreate();
+      return;
+    }
+    var pick = e.target.closest("[data-pick]");
+    if (pick) {
+      selectProduct(pick.getAttribute("data-pick"));
+      return;
+    }
+    var fcol = e.target.closest("[data-frame-colour]");
+    if (fcol) {
+      state.frameColour = fcol.getAttribute("data-frame-colour");
+      Array.prototype.forEach.call(document.querySelectorAll("[data-frame-colour]"), function (el) {
+        el.classList.toggle("sel", el === fcol);
+      });
+      refreshPhotoPreview();
+      return;
+    }
+  });
+  function handlePhotoFile(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type || "")) {
+      $("photoHint").textContent = "Please upload a JPG, PNG or WebP image";
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      $("photoHint").textContent = "That file is over 25 MB — please upload a smaller copy of the original";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      var probe = __tunnel.Image();
+      probe.onload = function () {
+        state.photoFile = file;
+        state.photoFileName = file.name;
+        state.photoType = file.type;
+        state.photoSize = file.size || 0;
+        state.photoWidth = probe.naturalWidth;
+        state.photoHeight = probe.naturalHeight;
+        state.photoResOk = Math.max(state.photoWidth, state.photoHeight) >= MIN_LONG && Math.min(state.photoWidth, state.photoHeight) >= MIN_SHORT;
+        setPhoto(reader.result, "My photo — " + file.name, false);
+        $("photoHint").textContent = state.photoResOk ? "" : "This image is below the minimum resolution — please upload the original photo, not a screenshot or compressed copy";
+      };
+      probe.onerror = function () {
+        $("photoHint").textContent = "We could not read that image — please upload a JPG, PNG or WebP";
+      };
+      __tunnel.setUrlProp(probe, "src", reader.result);
+    };
+    reader.readAsDataURL(file);
+  }
+  $("photoInput").addEventListener("change", function () {
+    handlePhotoFile(this.files && this.files[0]);
+    this.value = "";
+  });
+  ["dragenter", "dragover"].forEach(function (ev) {
+    $("dropZone").addEventListener(ev, function (e) {
+      e.preventDefault();
+      this.classList.add("drag");
+    });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    $("dropZone").addEventListener(ev, function (e) {
+      e.preventDefault();
+      this.classList.remove("drag");
+    });
+  });
+  $("dropZone").addEventListener("drop", function (e) {
+    handlePhotoFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+  $("qtyMinus").addEventListener("click", function () {
+    if (state.qty > 1) {
+      state.qty--;
+      $("qtyVal").textContent = state.qty;
+      refreshTotal();
+    }
+  });
+  $("qtyPlus").addEventListener("click", function () {
+    if (state.qty < 20) {
+      state.qty++;
+      $("qtyVal").textContent = state.qty;
+      refreshTotal();
+    }
+  });
+  function photoReady() {
+    if (state.photoIsSample) {
+      $("photoHint").textContent = "Please upload my own photo or drawing first — it is required to begin";
+      return false;
+    }
+    if (!state.photoResOk) {
+      $("photoHint").textContent = "This image is below the minimum resolution (" + state.photoWidth + " × " + state.photoHeight + "px; minimum " + MIN_LONG + " × " + MIN_SHORT + "px) — please upload the original photo";
+      return false;
+    }
+    $("photoHint").textContent = "";
+    return true;
+  }
+  function contactReady() {
+    var ok = $("dName").value.trim() && surnameKey() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("dEmail").value.trim()) && $("dPhone").value.replace(/\D/g, "").length >= 8;
+    $("detailsHint").textContent = ok ? "" : "Almost there — name, surname, a valid email and mobile number";
+    return !!ok;
+  }
+  function deliveryReady() {
+    var ok = $("dAddr").value.trim() && /^\d{6}$/.test($("dPostal").value.trim());
+    $("deliveryHint").textContent = ok ? "" : "Almost there — delivery address and 6-digit postal code";
+    return !!ok;
+  }
+  $("toProduct").addEventListener("click", function () {
+    if (!photoReady()) {
+      $("photoHint").scrollIntoView({
+        block: "center",
+        behavior: "smooth"
+      });
+      return;
+    }
+    refreshTotal();
+    showStep(2);
+  });
+  $("backToUpload").addEventListener("click", function () {
+    showStep(1);
+  });
+  $("changePhoto").addEventListener("click", function () {
+    showStep(1);
+  });
+  $("toContact").addEventListener("click", function () {
+    if (!photoReady()) {
+      showStep(1);
+      return;
+    }
+    renderSummaries();
+    showStep(3);
+  });
+  $("backToProduct").addEventListener("click", function () {
+    showStep(2);
+  });
+  $("toDelivery").addEventListener("click", function () {
+    if (!contactReady()) return;
+    renderSummaries();
+    showStep(4);
+  });
+  $("backToContact").addEventListener("click", function () {
+    showStep(3);
+  });
+  $("toChecklist").addEventListener("click", function () {
+    if (!deliveryReady()) return;
+    renderSummaries();
+    showStep(5);
+  });
+  $("backToDelivery").addEventListener("click", function () {
+    showStep(4);
+  });
+  $("toSubmission").addEventListener("click", function () {
+    if (!requireChecks("s5check", "tcHint")) return;
+    renderSummaries();
+    refreshPhotoPreview();
+    showStep(6);
+  });
+  $("backToChecklist").addEventListener("click", function () {
+    showStep(5);
+  });
+  ["dName", "dSurname", "dEmail", "dPhone", "dAddr", "dPostal", "brief"].forEach(function (id) {
+    $(id).addEventListener("input", renderSummaries);
+  });
+  var CRC_TABLE = null;
+  function crc32(bytes) {
+    if (!CRC_TABLE) {
+      CRC_TABLE = [];
+      for (var n = 0; n < 256; n++) {
+        var c = n;
+        for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ c >>> 1 : c >>> 1;
+        CRC_TABLE[n] = c >>> 0;
+      }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ crc >>> 8;
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files) {
+    var enc = new TextEncoder(),
+      chunks = [],
+      central = [],
+      offset = 0;
+    var now = new Date();
+    var dosTime = (now.getHours() & 31) << 11 | (now.getMinutes() & 63) << 5 | Math.floor(now.getSeconds() / 2) & 31;
+    var dosDate = (Math.max(1980, now.getFullYear()) - 1980 & 127) << 9 | (now.getMonth() + 1 & 15) << 5 | now.getDate() & 31;
+    files.forEach(function (f) {
+      var nameBytes = enc.encode(f.name),
+        crc = crc32(f.bytes);
+      var local = new DataView(new ArrayBuffer(30));
+      local.setUint32(0, 0x04034b50, true);
+      local.setUint16(4, 20, true);
+      local.setUint16(6, 0x0800, true);
+      local.setUint16(8, 0, true);
+      local.setUint16(10, dosTime, true);
+      local.setUint16(12, dosDate, true);
+      local.setUint32(14, crc, true);
+      local.setUint32(18, f.bytes.length, true);
+      local.setUint32(22, f.bytes.length, true);
+      local.setUint16(26, nameBytes.length, true);
+      local.setUint16(28, 0, true);
+      chunks.push(new Uint8Array(local.buffer), nameBytes, f.bytes);
+      var cen = new DataView(new ArrayBuffer(46));
+      cen.setUint32(0, 0x02014b50, true);
+      cen.setUint16(4, 20, true);
+      cen.setUint16(6, 20, true);
+      cen.setUint16(8, 0x0800, true);
+      cen.setUint16(10, 0, true);
+      cen.setUint16(12, dosTime, true);
+      cen.setUint16(14, dosDate, true);
+      cen.setUint32(16, crc, true);
+      cen.setUint32(20, f.bytes.length, true);
+      cen.setUint32(24, f.bytes.length, true);
+      cen.setUint16(28, nameBytes.length, true);
+      cen.setUint32(42, offset, true);
+      central.push(new Uint8Array(cen.buffer), nameBytes);
+      offset += 30 + nameBytes.length + f.bytes.length;
+    });
+    var centralSize = central.reduce(function (a, c) {
+      return a + c.length;
+    }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, offset, true);
+    return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]), {
+      type: "application/zip"
+    });
+  }
+  function photoExtension() {
+    var m = /\.([a-z0-9]+)$/i.exec(state.photoFileName || "");
+    if (m) return m[1].toLowerCase().replace("jpeg", "jpg");
+    var t = (state.photoType || "").split("/")[1] || "jpg";
+    return t.replace("jpeg", "jpg").replace(/[^a-z0-9]/g, "") || "jpg";
+  }
+  function photoBytes() {
+    if (state.photoFile && state.photoFile.arrayBuffer) {
+      return state.photoFile.arrayBuffer().then(function (buf) {
+        return new Uint8Array(buf);
+      });
+    }
+    var b64 = String(state.photo).split(",")[1] || "",
+      bin = atob(b64),
+      out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return Promise.resolve(out);
+  }
+  function buildOrderFile(details) {
+    var num = details.orderNumber,
+      photoName = num + "-photo." + photoExtension();
+    var record = {
+      orderNumber: num,
+      dataFileName: num + ".zip",
+      createdAt: new Date().toISOString(),
+      source: "My Mini Moment website",
+      customer: {
+        name: details.name,
+        surname: details.surname,
+        email: details.email,
+        mobile: details.phoneDisplay,
+        deliveryAddress: details.addr,
+        postalCode: details.postal
+      },
+      order: {
+        productId: state.product.id,
+        product: state.product.name,
+        frameColour: isFramed() ? state.frameColour : null,
+        quantity: state.qty,
+        unitPriceSGD: state.product.price,
+        estimatedTotalSGD: total(),
+        occasion: $("occasion").value,
+        brief: $("brief").value.trim()
+      },
+      photo: {
+        fileName: photoName,
+        originalFileName: state.photoFileName,
+        mimeType: state.photoType,
+        sizeBytes: state.photoSize,
+        widthPx: state.photoWidth,
+        heightPx: state.photoHeight,
+        minimumResolution: MIN_LONG + "x" + MIN_SHORT,
+        meetsMinimumResolution: state.photoResOk
+      },
+      checklistConfirmed: true,
+      termsAccepted: true
+    };
+    var lines = ["My Mini Moment — admin order data file", "Order number: " + num, "Data file: " + num + ".zip", "", "Name: " + details.name, "Surname: " + details.surname, "Email: " + details.email, "Mobile: " + details.phoneDisplay, "Delivery address: " + details.addr, "Postal code: " + details.postal, "", "Product: " + state.product.name];
+    if (isFramed()) lines.push("Frame colour: " + state.frameColour);
+    lines.push("Quantity: " + state.qty, "Unit price: " + money(state.product.price), "Estimated total: " + money(total()), "Occasion: " + $("occasion").value, "Brief: " + ($("brief").value.trim() || "-"), "Photo file: " + photoName, "Original photo name: " + (state.photoFileName || "-"), "Photo resolution: " + state.photoWidth + " x " + state.photoHeight + "px (minimum " + MIN_LONG + " x " + MIN_SHORT + "px)", "Checklist confirmed: yes", "Terms & Conditions accepted: yes");
+    var enc = new TextEncoder();
+    return photoBytes().then(function (bytes) {
+      return zipStore([{
+        name: num + ".json",
+        bytes: enc.encode(JSON.stringify(record, null, 2))
+      }, {
+        name: num + ".txt",
+        bytes: enc.encode(lines.join("\n") + "\n")
+      }, {
+        name: photoName,
+        bytes: bytes
+      }]);
+    });
+  }
+  var SITE_PAGES = [{
+    file: "index.html",
+    page: "home",
+    title: PAGES.home.title
+  }, {
+    file: "shop.html",
+    page: "shop",
+    title: PAGES.shop.title
+  }, {
+    file: "about.html",
+    page: "about",
+    title: PAGES.about.title
+  }, {
+    file: "how-it-works.html",
+    page: "how",
+    title: PAGES.how.title
+  }, {
+    file: "create.html",
+    page: "create",
+    title: PAGES.create.title
+  }, {
+    file: "choose-product.html",
+    page: "choose",
+    title: PAGES.choose.title
+  }, {
+    file: "my-details.html",
+    page: "details",
+    title: PAGES.details.title
+  }, {
+    file: "delivery-address.html",
+    page: "delivery",
+    title: PAGES.delivery.title
+  }, {
+    file: "checklist.html",
+    page: "checklist",
+    title: PAGES.checklist.title
+  }, {
+    file: "order-submission.html",
+    page: "submission",
+    title: PAGES.submission.title
+  }, {
+    file: "order-submitted.html",
+    page: "submitted",
+    title: PAGES.submitted.title
+  }, {
+    file: "faq.html",
+    page: "faq",
+    title: PAGES.faq.title
+  }, {
+    file: "contact.html",
+    page: "contact",
+    title: PAGES.contact.title
+  }];
+  var FILE_FOR_HASH = {
+    home: "index.html",
+    occasions: "index.html#occasions",
+    story: "index.html#story",
+    shop: "shop.html",
+    products: "shop.html",
+    about: "about.html",
+    how: "how-it-works.html",
+    services: "how-it-works.html",
+    create: "create.html",
+    upload: "create.html",
+    "choose-product": "choose-product.html",
+    choose: "choose-product.html",
+    "my-details": "my-details.html",
+    details: "my-details.html",
+    "contact-details": "my-details.html",
+    "delivery-address": "delivery-address.html",
+    delivery: "delivery-address.html",
+    checklist: "checklist.html",
+    "order-submission": "order-submission.html",
+    submission: "order-submission.html",
+    "order-submitted": "order-submitted.html",
+    submitted: "order-submitted.html",
+    faq: "faq.html",
+    contact: "contact.html"
+  };
+  function buildPageHTML(sitePage) {
+    var root = document.documentElement.cloneNode(true);
+    ["sitePagesPanel", "sitePagesToggle"].forEach(function (id) {
+      var el = root.querySelector("#" + id);
+      if (el) el.parentNode.removeChild(el);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("input,textarea"), function (el) {
+      el.value = "";
+      el.removeAttribute("value");
+      if (el.type === "checkbox") {
+        el.checked = false;
+        el.removeAttribute("checked");
+      }
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("select"), function (el) {
+      el.selectedIndex = 0;
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".hint"), function (el) {
+      el.textContent = "";
+    });
+    ["photoPreview", "productPreview", "submissionPreview"].forEach(function (id) {
+      var img = root.querySelector("#" + id);
+      __tunnel.setAttr(img, "src", "assets/family.jpg");
+      img.className = "";
+    });
+    root.querySelector("#photoName").textContent = "Sample photograph — upload my own photo or drawing to begin";
+    root.querySelector("#productPhotoName").textContent = "Sample photograph";
+    root.querySelector("#submissionPhotoName").textContent = "Sample photograph";
+    Array.prototype.forEach.call(root.querySelectorAll(".resstatus"), function (el) {
+      el.textContent = "";
+      el.className = "resstatus";
+    });
+    root.querySelector("#qtyVal").textContent = "1";
+    root.querySelector("#total1").textContent = "$39.90";
+    ["summary3", "summary4", "summary5", "summary6"].forEach(function (id) {
+      __tunnel.setInnerHTML(root.querySelector("#" + id), "", "innerHTML");
+    });
+    root.querySelector("#orderRef").textContent = "—";
+    root.querySelector("#successLine").textContent = "Your preview will be emailed in 1 working day.";
+    root.querySelector("#frameColours").hidden = true;
+    Array.prototype.forEach.call(root.querySelectorAll("[data-pick]"), function (el, i) {
+      el.classList.toggle("sel", i === 0);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll("[data-frame-colour]"), function (el) {
+      el.classList.toggle("sel", el.getAttribute("data-frame-colour") === "Warm white");
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".page"), function (el) {
+      el.classList.toggle("on", el.getAttribute("data-page") === sitePage.page);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll(".navlinks a"), function (a) {
+      a.classList.remove("on");
+      a.removeAttribute("aria-current");
+    });
+    root.querySelector("#stickyCreate").classList.remove("hide");
+    Array.prototype.forEach.call(root.querySelectorAll('a[href^="#"]'), function (a) {
+      var file = FILE_FOR_HASH[a.getAttribute("href").slice(1)];
+      if (file) __tunnel.setAttr(a, "href", file);
+    });
+    root.querySelector("title").textContent = sitePage.title;
+    __tunnel.setAttr(root, "data-start-page", sitePage.page);
+    __tunnel.setAttr(root, "data-exported", "1");
+    return "<!doctype html>\n" + root.outerHTML + "\n";
+  }
+  function saveBlob(blob, fileName) {
+    var url = URL.createObjectURL(blob),
+      a = document.createElement("a");
+    __tunnel.setUrlProp(a, "href", url);
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 4000);
+  }
+  if ($("sitePagesToggle")) $("sitePagesToggle").addEventListener("click", function () {
+    var panel = $("sitePagesPanel"),
+      open = panel.hidden;
+    panel.hidden = !open;
+    __tunnel.setAttr(this, "aria-expanded", open ? "true" : "false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-download-page]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var sitePage = SITE_PAGES.filter(function (x) {
+        return x.file === btn.getAttribute("data-download-page");
+      })[0];
+      if (sitePage) saveBlob(new Blob([buildPageHTML(sitePage)], {
+        type: "text/html"
+      }), sitePage.file);
+    });
+  });
+  if ($("sitePagesZip")) $("sitePagesZip").addEventListener("click", function () {
+    var enc = new TextEncoder();
+    saveBlob(zipStore(SITE_PAGES.map(function (sitePage) {
+      return {
+        name: sitePage.file,
+        bytes: enc.encode(buildPageHTML(sitePage))
+      };
+    })), "my-mini-moment-site-pages.zip");
+  });
+  $("submitBtn").addEventListener("click", function () {
+    var name = $("dName").value.trim(),
+      surname = $("dSurname").value.trim(),
+      email = $("dEmail").value.trim(),
+      phoneDisplay = $("dPhone").value.trim(),
+      phone = phoneDisplay.replace(/\D/g, ""),
+      addr = $("dAddr").value.trim(),
+      postal = $("dPostal").value.trim();
+    if (!photoReady()) {
+      showStep(1);
+      return;
+    }
+    if (!contactReady()) {
+      showStep(3);
+      return;
+    }
+    if (!deliveryReady()) {
+      showStep(4);
+      return;
+    }
+    if (!requireChecks("s5check", "tcHint")) {
+      showStep(5);
+      return;
+    }
+    $("submitHint").textContent = "";
+    var num = orderNumber();
+    var details = {
+      orderNumber: num,
+      name: name,
+      surname: surname,
+      email: email,
+      phoneDisplay: phoneDisplay,
+      addr: addr,
+      postal: postal
+    };
+    $("submitBtn").disabled = true;
+    buildOrderFile(details).then(function (blob) {
+      orderFiles[num] = {
+        blob: blob,
+        fileName: num + ".zip",
+        orderNumber: num
+      };
+      currentOrderNumber = num;
+      $("orderRef").textContent = num;
+      $("successLine").textContent = state.product.name + " for " + name.split(" ")[0] + " · estimated " + money(total()) + " · preview to " + email;
+      showStep(7);
+    }).catch(function () {
+      $("submitHint").textContent = "Sorry — your order could not be submitted. Please try again";
+    }).then(function () {
+      $("submitBtn").disabled = false;
+    });
+  });
+  $("againBtn").addEventListener("click", function () {
+    resetChecks("s5check");
+    $("tcHint").textContent = "";
+    showStep(1);
+  });
+  selectProduct(state.product.id);
+  var params = new URLSearchParams(location.search);
+  if (params.get("product")) selectProduct(params.get("product"));
+  if (params.get("occasion")) {
+    var occMatch = OCCASIONS.filter(function (o) {
+      return o.value === params.get("occasion");
+    })[0];
+    if (occMatch) {
+      $("occasion").value = occMatch.value;
+      setPhoto(occMatch.img, "Sample photo — " + occMatch.value);
+    }
+  }
+  if (!routeFromHash()) {
+    showPage(document.documentElement.getAttribute("data-start-page") || "home");
+  }
+})();</script>
+
+
+</body></html>
